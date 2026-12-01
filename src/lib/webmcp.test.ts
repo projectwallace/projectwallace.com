@@ -14,6 +14,7 @@ afterEach(() => {
 })
 
 function setup() {
+	vi.stubGlobal('location', { hostname: 'localhost' })
 	let registered = new Map<string, Registered>()
 	vi.stubGlobal('navigator', {
 		modelContext: { registerTool: (tool: Registered) => registered.set(tool.name, tool) }
@@ -55,6 +56,23 @@ test('does not load implementations when registering', () => {
 			tool.load = original[i]
 		}
 	}
+})
+
+test('reports only the tool name to analytics, and only on the production hostname', async () => {
+	let fetch_mock = vi.fn<(url: URL) => Promise<void>>(() => Promise.resolve())
+	vi.stubGlobal('fetch', fetch_mock)
+
+	await call('minify_css', { css: 'a { color: red }' })
+	expect(fetch_mock).not.toHaveBeenCalled()
+
+	let registered = setup()
+	vi.stubGlobal('location', { hostname: 'www.projectwallace.com' })
+	await registered.get('minify_css')!.execute({ css: 'a { color: red }' })
+	expect(fetch_mock).toHaveBeenCalledTimes(1)
+	let url = fetch_mock.mock.calls[0][0]
+	expect(url.searchParams.get('sid')).toBe('projectwallace.com-webmcp')
+	expect(url.searchParams.get('p')).toBe('/webmcp/minify_css')
+	expect(url.toString()).not.toContain('color')
 })
 
 test('calculate_specificity', async () => {
