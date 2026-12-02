@@ -35,18 +35,13 @@
 	function calculate(value: string) {
 		try {
 			let ast = parse_selector_list(value)
-			let calculated: typeof result = []
 
 			if (ast.has_children) {
-				for (let selector of ast) {
-					if (is_selector(selector)) {
-						calculated.push({ selector: selector.text, specificity: get_specificity(selector) })
-					}
-				}
-
 				// Only re-assign when the calculation was successful,
 				// to avoid empty screens in between valid results
-				result = calculated
+				result = ast
+					.filter((node) => is_selector(node))
+					.map((selector) => ({ selector: selector.text, specificity: get_specificity(selector) }))
 				has_error = false
 			} else {
 				has_error = true

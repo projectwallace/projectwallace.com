@@ -12,7 +12,7 @@ catalogs:
 
 overrides:
   '@projectwallace/css-analyzer': ^10.1.0
-  '@projectwallace/css-parser': ^0.20.0
+  '@projectwallace/css-parser': ^0.20.1
   '@projectwallace/format-css': ^3.2.2
   '@projectwallace/color-sorter': ^9.0.0
   runed: ^0.38.0
@@ -52,8 +52,8 @@ importers:
         specifier: ^2.2.0
         version: 2.2.0
       '@projectwallace/css-parser':
-        specifier: ^0.20.0
-        version: 0.20.0
+        specifier: ^0.20.1
+        version: 0.20.1
       '@projectwallace/css-time-sort':
         specifier: ^3.1.1
         version: 3.1.1
@@ -887,8 +887,8 @@ packages:
     resolution: {integrity: sha512-npcxXAEhKbAt6UgeX1erNifTaHsJL1i9u8PRyaeXavV79W9yECbvHd/ZS9pdXDiGqUu1ISl4/2sdCKhkplYXHg==}
     engines: {node: '>=18.0.0', pnpm: '>=11.16.0'}
 
-  '@projectwallace/css-parser@0.20.0':
-    resolution: {integrity: sha512-DACi18aYryfiiEs/orFYB+1aE9uPkq8DmwwOkrKZydbwqPnP0hUl+0xESnIfbld2p2zF23ufJNfBZyV3HQD0/g==}
+  '@projectwallace/css-parser@0.20.1':
+    resolution: {integrity: sha512-l4xpTYqRpn1rnzAbTwIT2bqgvlYWyrWYox217MFXoV8Fv+UcRDuX9ewQywKfCaZZ60E5xpJ49PO3stoD5hzOOw==}
     engines: {pnpm: '>=11.0.0'}
 
   '@projectwallace/css-time-sort@3.1.1':
@@ -2288,11 +2288,11 @@ snapshots:
 
   '@projectwallace/css-analyzer@10.1.0':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
   '@projectwallace/css-code-coverage@1.0.8':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
       '@projectwallace/format-css': 3.2.2
 
   '@projectwallace/css-code-quality@4.0.0':
@@ -2304,19 +2304,19 @@ snapshots:
       '@colordx/core': 7.3.0
       '@projectwallace/color-sorter': 9.0.0
       '@projectwallace/css-analyzer': 10.1.0
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
   '@projectwallace/css-layer-tree@2.2.0':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
-  '@projectwallace/css-parser@0.20.0': {}
+  '@projectwallace/css-parser@0.20.1': {}
 
   '@projectwallace/css-time-sort@3.1.1': {}
 
   '@projectwallace/format-css@3.2.2':
     dependencies:
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
 
   '@projectwallace/preset-oxlint@0.0.11(oxlint@1.89.0(oxlint-tsgolint@7.0.2005))':
     dependencies:
@@ -2326,7 +2326,7 @@ snapshots:
     dependencies:
       '@projectwallace/css-analyzer': 10.1.0
       '@projectwallace/css-layer-tree': 2.2.0
-      '@projectwallace/css-parser': 0.20.0
+      '@projectwallace/css-parser': 0.20.1
       stylelint: 18.0.0
 
   '@rolldown/binding-android-arm-eabi@1.2.15':
