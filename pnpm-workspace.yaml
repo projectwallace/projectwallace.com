@@ -13,7 +13,7 @@ trustPolicy: no-downgrade
 
 catalog:
   '@projectwallace/css-analyzer': ^10.1.0
-  '@projectwallace/css-parser': ^0.20.0
+  '@projectwallace/css-parser': ^0.20.1
   '@projectwallace/format-css': ^3.2.2
   '@projectwallace/stylelint-plugin': ^1.1.1
   '@projectwallace/color-sorter': ^9.0.0
