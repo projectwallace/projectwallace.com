@@ -29,12 +29,12 @@
 			let ast = parse_selector_list(value)
 
 			if (ast.has_children) {
-				result = ast
-					.filter((node) => is_selector(node))
-					.map((node) => ({
-						value: node.text,
-						complexity: get_complexity(node)
-					}))
+				result = ast.reduce<{ value: string; complexity: number }[]>((acc, node) => {
+					if (is_selector(node)) {
+						acc.push({ value: node.text, complexity: get_complexity(node) })
+					}
+					return acc
+				}, [])
 				has_error = false
 			} else {
 				has_error = true

@@ -39,9 +39,12 @@
 			if (ast.has_children) {
 				// Only re-assign when the calculation was successful,
 				// to avoid empty screens in between valid results
-				result = ast
-					.filter((node) => is_selector(node))
-					.map((selector) => ({ selector: selector.text, specificity: get_specificity(selector) }))
+				result = ast.reduce<{ selector: string; specificity: Specificity }[]>((acc, node) => {
+					if (is_selector(node)) {
+						acc.push({ selector: node.text, specificity: get_specificity(node) })
+					}
+					return acc
+				}, [])
 				has_error = false
 			} else {
 				has_error = true
