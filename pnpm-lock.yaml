@@ -119,8 +119,8 @@ importers:
         specifier: ^1.64.1
         version: 1.64.1
       '@projectwallace/preset-oxlint':
-        specifier: ^0.0.11
-        version: 0.0.11(oxlint@1.89.0(oxlint-tsgolint@7.0.2005))
+        specifier: ^0.0.13
+        version: 0.0.13(oxlint@1.89.0(oxlint-tsgolint@7.0.2005))
       '@sveltejs/adapter-netlify':
         specifier: ^7.0.1
         version: 7.0.1(@sveltejs/kit@3.4.0(@sveltejs/vite-plugin-svelte@7.3.1(svelte@5.57.2)(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.1)))(svelte@5.57.2)(typescript@6.0.3)(vite@8.3.5(@types/node@26.6.5)(esbuild@0.28.1)))
@@ -900,8 +900,8 @@ packages:
     engines: {node: '>=20.12.0', pnpm: '>=11.0.0'}
     hasBin: true
 
-  '@projectwallace/preset-oxlint@0.0.11':
-    resolution: {integrity: sha512-hdrtBKSD3ctKkrug54PfHCJPl0jPs6Uw7Rdl/ZVGvim52jYUXp0lj2fTjEP9GVO1Hy3K/dyXKAeEvaFF1TlC4w==}
+  '@projectwallace/preset-oxlint@0.0.13':
+    resolution: {integrity: sha512-aVyVp2j1qjZEtKKyok2a5WYnArG+Hw1yjL/W0k2Q4sMzUMyt7z9iEg6aR9Nc0gVpknRsZfFRQrKQrZyq5n4pbQ==}
     peerDependencies:
       oxlint: ^1.0.0
 
@@ -2318,7 +2318,7 @@ snapshots:
     dependencies:
       '@projectwallace/css-parser': 0.20.1
 
-  '@projectwallace/preset-oxlint@0.0.11(oxlint@1.89.0(oxlint-tsgolint@7.0.2005))':
+  '@projectwallace/preset-oxlint@0.0.13(oxlint@1.89.0(oxlint-tsgolint@7.0.2005))':
     dependencies:
       oxlint: 1.89.0(oxlint-tsgolint@7.0.2005)
 
