@@ -67,7 +67,7 @@
 				count: locations.length,
 				specificity: parse_specificity(value)
 			}))
-			.sort((a, b) => compare_specificity(b.specificity, a.specificity))
+			.sort((a, b) => compare_specificity(a.specificity, b.specificity))
 	)
 
 	let sorted_combinators = $derived(
