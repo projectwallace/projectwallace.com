@@ -53,7 +53,7 @@ function create_collectors() {
 		resets: resets({ locations: true }),
 		value_prefixes: value_prefixes({ locations: true }),
 		value_browserhacks: value_browserhacks({ locations: true }),
-		value_complexity: value_complexity({ sequence: true })
+		value_complexity: value_complexity({ sequence: false })
 	}
 }
 
