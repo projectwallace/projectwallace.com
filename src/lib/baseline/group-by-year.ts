@@ -21,10 +21,10 @@ export const FIRST_BASELINE_YEAR = 2018
  * FIRST_BASELINE_YEAR onward (even at 0) as a Map, so numeric-looking keys keep insertion order.
  */
 export function group_by_year(usages: Map<string, CssLocation[]>): Map<string, UsageCounts> {
-	let year_counts = new Map<number, UsageCounts>()
+	const year_counts = new Map<number, UsageCounts>()
 
-	for (let [feature_id, locations] of usages) {
-		let feature = (css_features as Record<string, CssFeature>)[feature_id]
+	for (const [feature_id, locations] of usages) {
+		const feature = (css_features as Record<string, CssFeature>)[feature_id]
 
 		if (!feature || feature.baseline !== 'high' || !feature.baseline_high_date) {
 			continue
@@ -33,20 +33,20 @@ export function group_by_year(usages: Map<string, CssLocation[]>): Map<string, U
 			continue
 		}
 
-		let year = new Date(feature.baseline_high_date).getFullYear()
-		let counts = year_counts.get(year) ?? { features: 0, count: 0, locations: [] }
+		const year = new Date(feature.baseline_high_date).getFullYear()
+		const counts = year_counts.get(year) ?? { features: 0, count: 0, locations: [] }
 		counts.features++
 		counts.count += locations.length
 		// .push() instead of .concat() to avoid new Array allocations all the time
-		for (let location of locations) {
+		for (const location of locations) {
 			counts.locations.push(location)
 		}
 		year_counts.set(year, counts)
 	}
 
-	let last_year = new Date().getFullYear()
+	const last_year = new Date().getFullYear()
 
-	let by_year = new Map<string, UsageCounts>()
+	const by_year = new Map<string, UsageCounts>()
 	for (let year = FIRST_BASELINE_YEAR; year <= last_year; year++) {
 		by_year.set(String(year), year_counts.get(year) ?? { features: 0, count: 0, locations: [] })
 	}

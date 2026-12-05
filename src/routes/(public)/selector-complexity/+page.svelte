@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte'
 	import { goto } from '$app/navigation'
 	import { is_selector, parse_selector_list } from '@projectwallace/css-parser'
-	import { selectorComplexity } from '@projectwallace/css-analyzer'
+	import { get_complexity } from '@projectwallace/css-analyzer/selectors'
 	import Seo from '#lib/components/Seo.svelte'
 	import Panel from '#lib/components/Panel.svelte'
 	import Label from '#lib/components/Label.svelte'
@@ -29,17 +29,12 @@
 			let ast = parse_selector_list(value)
 
 			if (ast.has_children) {
-				result = []
-
-				for (let node of ast) {
+				result = ast.reduce<{ value: string; complexity: number }[]>((acc, node) => {
 					if (is_selector(node)) {
-						let complexity = selectorComplexity(node)
-						result.push({
-							value: node.text,
-							complexity: complexity
-						})
+						acc.push({ value: node.text, complexity: get_complexity(node) })
 					}
-				}
+					return acc
+				}, [])
 				has_error = false
 			} else {
 				has_error = true

@@ -28,9 +28,9 @@ function to_slug(filePath: string) {
 }
 
 function to_meta(filePath: string, mod: PostDocument): PostMeta {
-	let slug = to_slug(filePath)
+	const slug = to_slug(filePath)
 	require_frontmatter('Blog post', filePath, mod.metadata, ['title', 'excerpt', 'date'])
-	let { title, excerpt, date, archived } = mod.metadata
+	const { title, excerpt, date, archived } = mod.metadata
 
 	return {
 		slug,
@@ -43,7 +43,7 @@ function to_meta(filePath: string, mod: PostDocument): PostMeta {
 }
 
 export function get_post_list(): PostMeta[] {
-	let files = load_modules()
+	const files = load_modules()
 
 	return Object.entries(files)
 		.map(([filePath, mod]) => to_meta(filePath, mod))
@@ -52,15 +52,15 @@ export function get_post_list(): PostMeta[] {
 }
 
 export function get_post(slug: string): Post | undefined {
-	let files = load_modules()
-	let entry = Object.entries(files).find(([filePath]) => to_slug(filePath) === slug)
+	const files = load_modules()
+	const entry = Object.entries(files).find(([filePath]) => to_slug(filePath) === slug)
 
 	if (!entry) {
 		return undefined
 	}
 
-	let [filePath, mod] = entry
-	let meta = to_meta(filePath, mod)
+	const [filePath, mod] = entry
+	const meta = to_meta(filePath, mod)
 
 	if (meta.archived) {
 		return undefined
@@ -70,7 +70,7 @@ export function get_post(slug: string): Post | undefined {
 }
 
 export function get_all_posts_with_html(): Post[] {
-	let files = load_modules()
+	const files = load_modules()
 
 	return Object.entries(files)
 		.map(([filePath, mod]) => {

@@ -12,18 +12,18 @@ type MetricGroup = {
 }
 
 export function get_groups() {
-	let files = import.meta.glob('/content/docs/metric-groups/*.md', { eager: true }) as Record<
+	const files = import.meta.glob('/content/docs/metric-groups/*.md', { eager: true }) as Record<
 		string,
 		{ default: { render: () => unknown }; metadata: Record<string, string> }
 	>
 	return Object.entries(files)
 		.map(([filePath, doc]) => {
-			let id = basename(filePath, '.md')
-			let slug = id.toLowerCase().replaceAll('.', '-')
-			let path = `/docs/metrics/${slug}`
-			let MdsvexComponent = doc.default as unknown as Component
-			let html = render(MdsvexComponent, { props: {} }).body
-			let { title, ...meta } = doc.metadata
+			const id = basename(filePath, '.md')
+			const slug = id.toLowerCase().replaceAll('.', '-')
+			const path = `/docs/metrics/${slug}`
+			const MdsvexComponent = doc.default as unknown as Component
+			const html = render(MdsvexComponent, { props: {} }).body
+			const { title, ...meta } = doc.metadata
 
 			return {
 				html,

@@ -77,14 +77,14 @@ test.describe('navigation', () => {
 
 	test('each navigation link works', async ({ page }) => {
 		// Verify that the whole report is shown
-		for (let section of nav) {
-			let element = page.locator('#' + section.id)
+		for (const section of nav) {
+			const element = page.locator('#' + section.id)
 			await expect.soft(element, `Expect "#${section.id}" to be on the page`).toHaveCount(1)
 
 			if (section.items !== undefined) {
-				for (let sub_section of section.items) {
-					let link = page.getByRole('link', { name: sub_section.title })
-					let element = page.locator('#' + sub_section.id)
+				for (const sub_section of section.items) {
+					const link = page.getByRole('link', { name: sub_section.title })
+					const element = page.locator('#' + sub_section.id)
 					await expect.soft(element, `Expect "#${sub_section.id}" to be on the page`).toHaveCount(1)
 					await link.click()
 					await expect.soft(element).toBeInViewport()
@@ -95,7 +95,7 @@ test.describe('navigation', () => {
 
 	test('shows/hides the navigation using keyboard shortcut', async ({ page }) => {
 		// Verify nav is shown
-		let navigation = page.getByRole('navigation', { name: 'Navigate this page' })
+		const navigation = page.getByRole('navigation', { name: 'Navigate this page' })
 		await expect.soft(navigation).toBeVisible()
 
 		// Toggle the nav
@@ -196,7 +196,7 @@ test.describe('URL preloading', () => {
 })
 
 test.describe('Design Tokens panel', () => {
-	let fixture = [
+	const fixture = [
 		{
 			type: 'link',
 			href: 'https://example.com/test.css',
@@ -228,7 +228,7 @@ test.describe('Design Tokens panel', () => {
 	})
 
 	test('download button', async ({ page }) => {
-		let button = page.getByRole('link', { name: 'Download tokens' })
+		const button = page.getByRole('link', { name: 'Download tokens' })
 		await expect.soft(button).toHaveAttribute('download', 'projectwallace-css.tokens.json')
 		// Start waiting for download before clicking. Note no await.
 		const download_promise = page.waitForEvent('download')
@@ -240,11 +240,11 @@ test.describe('Design Tokens panel', () => {
 	test('copy button', async ({ page, context }) => {
 		await context.grantPermissions(['clipboard-write', 'clipboard-read'])
 
-		let button = page.getByRole('button', { name: 'Copy tokens' })
+		const button = page.getByRole('button', { name: 'Copy tokens' })
 		await button.click()
 
-		let clipboard_text = await page.evaluate(async () => {
-			let txt = await navigator.clipboard.readText()
+		const clipboard_text = await page.evaluate(async () => {
+			const txt = await navigator.clipboard.readText()
 			return txt
 		})
 		expect.soft(clipboard_text).toContain('"com.projectwallace.css-authored-as": "12px"')

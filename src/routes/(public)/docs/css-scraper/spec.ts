@@ -1,5 +1,5 @@
 import { test, expect } from '#tests/fixtures.ts'
-import { USER_AGENT } from '../../../api/get-css/get-css.ts'
+import { USER_AGENT } from '#server/get-css.ts'
 
 test('does SEO well', async ({ page }) => {
 	await page.goto('/docs/css-scraper', { waitUntil: 'domcontentloaded' })
@@ -15,8 +15,8 @@ test('User-Agent matches what is documented', async ({ page }) => {
 	await page.goto('/docs/css-scraper', { waitUntil: 'domcontentloaded' })
 
 	// The <pre> block with our full user agent string in it
-	let code = page.getByRole('code').first()
-	let documented_agent = await code.innerText()
+	const code = page.getByRole('code').first()
+	const documented_agent = await code.innerText()
 
 	expect(documented_agent).toBe(USER_AGENT)
 })

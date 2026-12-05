@@ -5,8 +5,8 @@ const NUM_BLOCKS = 5
 
 export function diffstat_blocks(additions: number, deletions: number) {
 	// Uint8Array is filled with zeros (EMPTY) by default
-	let result = new Uint8Array(NUM_BLOCKS)
-	let total = additions + deletions
+	const result = new Uint8Array(NUM_BLOCKS)
+	const total = additions + deletions
 
 	// No changes, return all zeros
 	if (total === 0) {
@@ -28,7 +28,7 @@ export function diffstat_blocks(additions: number, deletions: number) {
 	// Equal number of additions and deletions: fill the array with half and half
 	// and leave the final block empty
 	if (additions === deletions) {
-		let half = (NUM_BLOCKS / 2) | 0
+		const half = (NUM_BLOCKS / 2) | 0
 		for (let i = 0; i < half; i++) {
 			result[i] = ADDED
 			result[i + half] = DELETED

@@ -27,14 +27,14 @@ const bucket_by_baseline = new Map<Baseline, keyof UsageSummary>([
  * features vs. total occurrences, respectively.
  */
 export function summarize_usages(usages: Map<string, CssLocation[]>): UsageSummary {
-	let summary: UsageSummary = {
+	const summary: UsageSummary = {
 		widely_available: { features: 0, count: 0, locations: [] },
 		newly_available: { features: 0, count: 0, locations: [] },
 		limited_availability: { features: 0, count: 0, locations: [] }
 	}
 
-	for (let [feature_id, locations] of usages) {
-		let feature = (css_features as Record<string, CssFeature>)[feature_id]
+	for (const [feature_id, locations] of usages) {
+		const feature = (css_features as Record<string, CssFeature>)[feature_id]
 		if (!feature) {
 			continue
 		}
@@ -45,12 +45,12 @@ export function summarize_usages(usages: Map<string, CssLocation[]>): UsageSumma
 			continue
 		}
 
-		let bucket_key = bucket_by_baseline.get(feature.baseline) ?? 'limited_availability'
-		let bucket = summary[bucket_key]
+		const bucket_key = bucket_by_baseline.get(feature.baseline) ?? 'limited_availability'
+		const bucket = summary[bucket_key]
 
 		bucket.features++
 		bucket.count += locations.length
-		for (let location of locations) {
+		for (const location of locations) {
 			bucket.locations.push(location)
 		}
 	}

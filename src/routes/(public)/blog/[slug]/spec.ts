@@ -18,7 +18,7 @@ test('has link to blog index', async ({ page }) => {
 	// testing this blog post specifically because it contains lots of markdown stuff which
 	// increases chances of catching any rendering issues and increases CSS code coverage.
 	await page.goto('/blog/css-day-2023-takeaways', { waitUntil: 'domcontentloaded' })
-	let backLink = page.getByText('Back to blog')
+	const backLink = page.getByText('Back to blog')
 
 	await expect(backLink).toHaveAttribute('href', '/blog')
 	await backLink.click()

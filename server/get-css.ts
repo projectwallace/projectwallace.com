@@ -1,8 +1,8 @@
 import { parseHTML } from 'linkedom'
 import { AT_RULE, AT_RULE_PRELUDE, parse, URL, walk } from '@projectwallace/css-parser'
-import { resolve_url } from '../../../lib/resolve-url.ts'
-import type { CSSOrigin } from '../../../lib/css-origins.ts'
-import { SITE_ORIGIN } from '../../../lib/site.ts'
+import { resolve_url } from '#lib/resolve-url.ts'
+import type { CSSOrigin } from '#lib/css-origins.ts'
+import { SITE_ORIGIN } from '#lib/site.ts'
 
 export const USER_AGENT = `Project Wallace CSS Scraper/1.1 (+${SITE_ORIGIN}/docs/css-scraper)`
 
@@ -19,14 +19,14 @@ function unquote(str: string = ''): string {
 }
 
 function get_import_urls(css: string) {
-	let urls: string[] = []
-	let ast = parse(css, {
+	const urls: string[] = []
+	const ast = parse(css, {
 		parse_selectors: false,
 		parse_values: false
 	})
 	walk(ast, (node) => {
 		if (node.type === AT_RULE && node.name === 'import' && node.has_prelude && node.prelude.type === AT_RULE_PRELUDE) {
-			for (let child of node.prelude) {
+			for (const child of node.prelude) {
 				if (child.type === URL && child.value) {
 					urls.push(unquote(child.value))
 					break
@@ -73,7 +73,7 @@ function is_js_like(text: string): boolean {
 
 async function get_css_file(url: string | URL, abort_signal: AbortSignal) {
 	try {
-		let response = await fetch(url, {
+		const response = await fetch(url, {
 			headers: {
 				'User-Agent': USER_AGENT,
 				Accept: 'text/css'
@@ -90,7 +90,7 @@ async function get_css_file(url: string | URL, abort_signal: AbortSignal) {
 			return await response.text()
 		}
 
-		let text = await response.text()
+		const text = await response.text()
 
 		if (is_css_like(text) && !is_html_like(text) && !is_js_like(text)) {
 			return text
@@ -103,12 +103,12 @@ async function get_css_file(url: string | URL, abort_signal: AbortSignal) {
 }
 
 function get_styles(nodes: NodeListOf<Element>, base_url: string): CSSOrigin[] {
-	let items: CSSOrigin[] = []
+	const items: CSSOrigin[] = []
 	let inline_styles = ''
 
-	for (let node of nodes) {
+	for (const node of nodes) {
 		if (node.nodeName === 'LINK') {
-			let href = node.getAttribute('href')
+			const href = node.getAttribute('href')
 			items.push({
 				type: 'link',
 				href: href ?? '',
@@ -118,7 +118,7 @@ function get_styles(nodes: NodeListOf<Element>, base_url: string): CSSOrigin[] {
 				css: ''
 			})
 		} else if (node.nodeName === 'STYLE' && node.textContent !== null && node.textContent.trim().length > 0) {
-			let css = node.textContent
+			const css = node.textContent
 			items.push({
 				type: 'style',
 				css,
@@ -136,7 +136,7 @@ function get_styles(nodes: NodeListOf<Element>, base_url: string): CSSOrigin[] {
 			}
 
 			// Try to add a class name to the selector
-			let class_attr = node.getAttribute('class')
+			const class_attr = node.getAttribute('class')
 			let class_name = ''
 			if (class_attr !== null && class_attr.length > 0) {
 				class_name += '.'
@@ -154,7 +154,7 @@ function get_styles(nodes: NodeListOf<Element>, base_url: string): CSSOrigin[] {
 					.map((s) => s.replaceAll(/(\[|\]|:|\.|\/)/g, '\\$1'))
 					.join('.')
 			}
-			let node_name = node.nodeName.toLocaleLowerCase()
+			const node_name = node.nodeName.toLocaleLowerCase()
 			inline_styles += `${node_name}${class_name} { ${declarations} }\n`
 		}
 	}
@@ -175,7 +175,7 @@ function get_styles(nodes: NodeListOf<Element>, base_url: string): CSSOrigin[] {
 }
 
 export async function get_css(url: string, { timeout = 10000 } = {}) {
-	let resolved_url = resolve_url(url)
+	const resolved_url = resolve_url(url)
 
 	if (resolved_url === undefined) {
 		return make_error(url, 400, 'The URL is not valid. Are you sure you entered a URL and not CSS?')
@@ -183,10 +183,10 @@ export async function get_css(url: string, { timeout = 10000 } = {}) {
 
 	let body: string
 	let headers: Headers
-	let timeout_signal = AbortSignal.timeout(timeout)
+	const timeout_signal = AbortSignal.timeout(timeout)
 
 	try {
-		let response = await fetch(resolved_url, {
+		const response = await fetch(resolved_url, {
 			signal: timeout_signal,
 			headers: {
 				'User-Agent': USER_AGENT,
@@ -242,38 +242,43 @@ export async function get_css(url: string, { timeout = 10000 } = {}) {
 	}
 
 	// Remove the Wayback Machine toolbar if it's present
-	let start_insert = body.indexOf(WAYBACK_TOOLBAR_START)
-	let end_insert = body.indexOf(WAYBACK_TOOLBAR_END)
+	const start_insert = body.indexOf(WAYBACK_TOOLBAR_START)
+	const end_insert = body.indexOf(WAYBACK_TOOLBAR_END)
 
 	if (start_insert !== -1 && end_insert !== -1) {
 		body = body.substring(0, start_insert) + body.substring(end_insert + WAYBACK_TOOLBAR_END.length)
 	}
 
-	let { document } = parseHTML(body)
+	const { document } = parseHTML(body)
 
 	// If the URL is an archive.org URL, we need to strip out the archive injected stuff
 	if (is_wayback_url(url)) {
-		let injected_links = document.querySelectorAll('link[rel="stylesheet"][href^="https://web-static.archive.org"]')
-		for (let link of injected_links) {
+		const injected_links = document.querySelectorAll('link[rel="stylesheet"][href^="https://web-static.archive.org"]')
+		for (const link of injected_links) {
 			link.remove()
 		}
 	}
 
-	let nodes = document.querySelectorAll('link[rel*="stylesheet"][href], style, [style]')
-	let baseElement = document.querySelector('base[href]')
-	let baseUrl =
+	const nodes = document.querySelectorAll('link[rel*="stylesheet"][href], style, [style]')
+	const baseElement = document.querySelector('base[href]')
+	const baseUrl =
 		baseElement !== null && baseElement.hasAttribute('href') ? baseElement.getAttribute('href') : resolved_url
-	let items = get_styles(nodes, baseUrl?.toString() ?? '') || []
-	let result = []
+	const items = get_styles(nodes, baseUrl?.toString() ?? '') || []
+	const result = []
 
-	for (let item of items) {
+	for (const item of items) {
 		if (item.type === 'link' && item.href) {
 			if (item.href.startsWith('data:text/css')) {
-				let comma_position = item.href.indexOf(',')
-				let encoded = item.href.substring(comma_position)
-				item.css = Buffer.from(encoded, 'base64').toString('ascii')
+				const comma_position = item.href.indexOf(',')
+				const encoded = item.href.substring(comma_position + 1)
+				try {
+					item.css = atob(encoded)
+				} catch {
+					// Malformed data: URL, skip this stylesheet's CSS instead of failing the whole scrape
+					item.css = ''
+				}
 			} else {
-				let file_url = resolve_url(item.href, resolved_url)
+				const file_url = resolve_url(item.href, resolved_url)
 				if (file_url === undefined) {
 					continue
 				}
@@ -293,10 +298,10 @@ export async function get_css(url: string, { timeout = 10000 } = {}) {
 		if (item.type === 'style' || item.type === 'link') {
 			// Resolve @import CSS 1 level deep (to avoid infinite loops)
 			// And c'mon, don't @import inside your @import.
-			let importUrls = get_import_urls(item.css)
+			const importUrls = get_import_urls(item.css)
 			if (importUrls.length > 0) {
-				let cssRequests = importUrls.map((importUrl) => get_css_file(resolve_url(importUrl, url)!, timeout_signal))
-				let importedFiles = await Promise.all(cssRequests)
+				const cssRequests = importUrls.map((importUrl) => get_css_file(resolve_url(importUrl, url)!, timeout_signal))
+				const importedFiles = await Promise.all(cssRequests)
 				importedFiles.forEach((css, index) => {
 					result.push({
 						type: 'import',
