@@ -15,18 +15,18 @@ type CodeQualityDocument = MdsvexDocument<{
 }>
 
 export function get_docs(): Record<string, CodeQualityDoc> {
-	let files = import.meta.glob('/content/docs/code-quality/*.md', { eager: true }) as Record<
+	const files = import.meta.glob('/content/docs/code-quality/*.md', { eager: true }) as Record<
 		string,
 		CodeQualityDocument
 	>
 
-	let docs = Object.entries(files).map(([filePath, doc]) => {
-		let id = basename(filePath, '.md')
+	const docs = Object.entries(files).map(([filePath, doc]) => {
+		const id = basename(filePath, '.md')
 			.split('-')
 			.map((part) => capitalize(part))
 			.join('')
 		require_frontmatter('Code quality doc', filePath, doc.metadata, ['title', 'format', 'category'])
-		let { title, unit, format, category, ...meta } = doc.metadata
+		const { title, unit, format, category, ...meta } = doc.metadata
 
 		return {
 			id,

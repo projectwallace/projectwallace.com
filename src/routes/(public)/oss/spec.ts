@@ -10,6 +10,6 @@ test('does SEO well', async ({ page }) => {
 	await expect.soft(page).not.toHaveHorizontalOverflow()
 })
 
-test.fixme('renders all projects', async ({ page }) => {
+test.fixme('renders all projects', async () => {
 	// TODO: Implement this test
 })

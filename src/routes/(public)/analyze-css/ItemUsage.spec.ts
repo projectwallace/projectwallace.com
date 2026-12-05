@@ -2,7 +2,7 @@ import type { Locator } from '@playwright/test'
 import { expect, test } from '#tests/fixtures.ts'
 import type { CSSOrigin } from '#lib/css-origins.ts'
 
-let fixture = [
+const fixture = [
 	{
 		type: 'link',
 		href: 'https://example.com/test.css',
@@ -55,30 +55,30 @@ test.describe('DevTools: ItemUsage Panel', () => {
 		})
 
 		test('Shows all CSS Locations', async () => {
-			let rows = table.getByRole('row')
+			const rows = table.getByRole('row')
 			await expect.soft(rows).toHaveCount(20)
 			await expect.soft(rows.first().locator('td').nth(0)).toHaveText('font-size')
 			await expect.soft(rows.first().locator('td').nth(1)).toHaveText('3:2')
 		})
 
 		test('It highlights the first CSS Location', async () => {
-			let rows = table.getByRole('row')
+			const rows = table.getByRole('row')
 			await expect.soft(rows.first()).toHaveAttribute('aria-selected', 'true')
 			await expect.soft(table.getByRole('row', { selected: true })).toHaveCount(1)
 		})
 
 		test('Shows the CSS inspection panel', async () => {
-			let panel = inspector.getByTestId('css-slide')
+			const panel = inspector.getByTestId('css-slide')
 			await expect(panel).toBeVisible()
 		})
 
 		test('Allows the selected CSS to be copied', async ({ page, context }) => {
 			await context.grantPermissions(['clipboard-write', 'clipboard-read'])
-			let panel = inspector.getByTestId('css-slide')
+			const panel = inspector.getByTestId('css-slide')
 
 			await panel.getByRole('button', { name: 'Copy selection' }).click()
 
-			let clipboard_text = await page.evaluate(async () => {
+			const clipboard_text = await page.evaluate(async () => {
 				const txt = await navigator.clipboard.readText()
 				return txt
 			})
@@ -87,14 +87,14 @@ test.describe('DevTools: ItemUsage Panel', () => {
 	})
 
 	test('Clicking a location highlights it', async () => {
-		let rows = table.getByRole('row')
+		const rows = table.getByRole('row')
 		await rows.nth(1).click()
 		await expect.soft(rows.nth(1)).toHaveAttribute('aria-selected', 'true')
 		await expect.soft(table.getByRole('row', { selected: true })).toHaveCount(1)
 	})
 
 	test('Clicking the Close Panel button closes the CSS inspection panel', async () => {
-		let panel = inspector.getByTestId('css-slide')
+		const panel = inspector.getByTestId('css-slide')
 
 		await panel.getByRole('button', { name: 'Close panel' }).click()
 		await expect.soft(panel).not.toBeVisible()

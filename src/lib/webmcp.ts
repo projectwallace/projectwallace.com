@@ -14,7 +14,7 @@ function track_call(tool_name: string) {
 	if (location.hostname !== SITE_HOSTNAME) {
 		return
 	}
-	let url = new URL(COLLECT_URL)
+	const url = new URL(COLLECT_URL)
 	url.searchParams.set('sid', SITE_ID)
 	url.searchParams.set('h', SITE_ORIGIN)
 	url.searchParams.set('p', `/webmcp/${tool_name}`)
@@ -41,12 +41,12 @@ type ModelContext = {
  * libraries it needs) is lazy-loaded on first call.
  */
 export function register_tools() {
-	let model_context = (navigator as Navigator & { modelContext?: ModelContext }).modelContext
+	const model_context = (navigator as Navigator & { modelContext?: ModelContext }).modelContext
 	if (!model_context) {
 		return
 	}
 
-	for (let tool of tools) {
+	for (const tool of tools) {
 		try {
 			model_context.registerTool({
 				name: tool.name,
@@ -55,11 +55,11 @@ export function register_tools() {
 				async execute(args) {
 					track_call(tool.name)
 					try {
-						let { run } = await tool.load()
-						let result = await run(args ?? {})
+						const { run } = await tool.load()
+						const result = await run(args ?? {})
 						return { content: [{ type: 'text', text: typeof result === 'string' ? result : to_json(result) }] }
 					} catch (error) {
-						let message = error instanceof Error ? error.message : String(error)
+						const message = error instanceof Error ? error.message : String(error)
 						return { content: [{ type: 'text', text: message }], isError: true }
 					}
 				}

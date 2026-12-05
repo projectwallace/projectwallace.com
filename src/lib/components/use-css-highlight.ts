@@ -22,7 +22,7 @@ export function highlight_css(
 	if (!enabled) {
 		return
 	}
-	let supports_highlights = browser && 'highlights' in window.CSS
+	const supports_highlights = browser && 'highlights' in window.CSS
 	if (!supports_highlights) {
 		console.warn('CSS highlights are not supported in this browser')
 		return
@@ -38,10 +38,10 @@ export function highlight_css(
 		return
 	}
 
-	let highlights = window.CSS.highlights
+	const highlights = window.CSS.highlights
 	// Own ranges, grouped by token type, so cleanup() can clear each type's set directly
 	// instead of checking every range against every type's shared Highlight object.
-	let ranges = new Map<string, Set<StaticRange>>(token_types.map((token_type) => [token_type, new Set()]))
+	const ranges = new Map<string, Set<StaticRange>>(token_types.map((token_type) => [token_type, new Set()]))
 	// Re-read on every do_highlight() call rather than captured once, since the text node
 	// can be replaced (e.g. css toggling empty/non-empty) — a stale reference would silently
 	// highlight a detached node while leaving old ranges registered until destroy.
@@ -49,7 +49,7 @@ export function highlight_css(
 	let text_node: Node | null = null
 
 	function add_range(token_type: string, start: number, end: number) {
-		let range = new StaticRange({
+		const range = new StaticRange({
 			startContainer: text_node!,
 			startOffset: start,
 			endContainer: text_node!,
@@ -69,7 +69,7 @@ export function highlight_css(
 		try {
 			let ast
 
-			for (let token_type of token_types) {
+			for (const token_type of token_types) {
 				if (!highlights.has(token_type)) {
 					highlights.set(token_type, new Highlight())
 				}
@@ -96,18 +96,18 @@ export function highlight_css(
 
 			// Walk handles both single nodes and arrays
 			walk(ast, (node) => {
-				let start = node.start
-				let end = node.end
+				const start = node.start
+				const end = node.end
 
 				if (node.type === AT_RULE) {
-					let name = node.name!
+					const name = node.name!
 					add_range('AtruleName', start, start + name.length + 1)
 				} else if (node.type === STYLE_RULE) {
 					// With parse_selectors disabled, node.prelude is an untyped RAW span rather
 					// than a SELECTOR_LIST node, but it still gives us the exact selector range —
 					// no need to pay for full selector parsing just to get a typed node here.
 					if (node.has_prelude) {
-						let prelude = node.prelude
+						const prelude = node.prelude
 						add_range('SelectorList', prelude.start, prelude.end)
 					}
 				} else if (node.type === DECLARATION) {
@@ -126,9 +126,9 @@ export function highlight_css(
 	}
 
 	function cleanup() {
-		for (let [token_type, own_ranges] of ranges) {
-			let items = highlights.get(token_type)
-			for (let range of own_ranges) {
+		for (const [token_type, own_ranges] of ranges) {
+			const items = highlights.get(token_type)
+			for (const range of own_ranges) {
 				// Remove the range from the Highlight to prevent memory leaks
 				items?.delete(range)
 			}

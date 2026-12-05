@@ -5,7 +5,7 @@ export function normalize_z_index(value: string): number {
 	if (/var\(|calc\(/i.test(value)) {
 		return MAX
 	}
-	let parsed = Number(value)
+	const parsed = Number(value)
 	if (Number.isInteger(parsed)) {
 		return parsed
 	}

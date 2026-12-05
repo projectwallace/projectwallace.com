@@ -27,22 +27,22 @@ describe('is_browser_supported', () => {
 	})
 
 	test('limited availability supported when every browser id matches', () => {
-		let f = feature({ baseline: false, support: ['chrome', 'chrome_android'] })
+		const f = feature({ baseline: false, support: ['chrome', 'chrome_android'] })
 		expect(is_browser_supported(f, 'limited', ['chrome', 'chrome_android'])).toBe(true)
 	})
 
 	test('limited availability unsupported when only some browser ids in the family match', () => {
-		let f = feature({ baseline: false, support: ['safari'] })
+		const f = feature({ baseline: false, support: ['safari'] })
 		expect(is_browser_supported(f, 'limited', ['safari', 'safari_ios'])).toBe(false)
 	})
 
 	test('limited availability unsupported when no browser id matches', () => {
-		let f = feature({ baseline: false, support: ['firefox', 'firefox_android'] })
+		const f = feature({ baseline: false, support: ['firefox', 'firefox_android'] })
 		expect(is_browser_supported(f, 'limited', ['chrome', 'chrome_android'])).toBe(false)
 	})
 
 	test('limited availability with no support list is unsupported', () => {
-		let f = feature({ baseline: false })
+		const f = feature({ baseline: false })
 		expect(is_browser_supported(f, 'limited', ['chrome', 'chrome_android'])).toBe(false)
 	})
 })

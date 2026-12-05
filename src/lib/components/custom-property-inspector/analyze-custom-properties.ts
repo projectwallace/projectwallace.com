@@ -20,17 +20,17 @@ function to_loc(node: CSSNode): CssLocation {
 }
 
 export function analyze(css: string) {
-	let ast = parse(css, {
+	const ast = parse(css, {
 		parse_selectors: false
 	})
-	let declared = new Set<string>()
-	let used = new Set<string>()
-	let with_fallback = new Set<string>()
-	let all = new Map<string, CssLocation[]>()
+	const declared = new Set<string>()
+	const used = new Set<string>()
+	const with_fallback = new Set<string>()
+	const all = new Map<string, CssLocation[]>()
 
 	function add(name: string, node: CSSNode) {
-		let loc = to_loc(node)
-		let locs = all.get(name)
+		const loc = to_loc(node)
+		const locs = all.get(name)
 		if (locs) {
 			locs.push(loc)
 		} else {
@@ -45,14 +45,14 @@ export function analyze(css: string) {
 				add(node.property, node)
 			}
 		} else if (is_function(node) && node.name === 'var') {
-			let name_node = node.first_child
+			const name_node = node.first_child
 			if (name_node && is_identifier(name_node) && is_custom(name_node.name)) {
-				let name = name_node.name
+				const name = name_node.name
 				used.add(name)
 				add(name, node)
 
 				// a fallback that is not itself a var() makes the property safe to be undeclared
-				let fallback = name_node.next_sibling
+				const fallback = name_node.next_sibling
 				if (fallback && !(is_function(fallback) && fallback.name === 'var')) {
 					with_fallback.add(name)
 				}
@@ -63,8 +63,8 @@ export function analyze(css: string) {
 		}
 	})
 
-	let unused = declared.difference(used)
-	let all_undeclared = used.difference(declared)
+	const unused = declared.difference(used)
+	const all_undeclared = used.difference(declared)
 
 	return {
 		all,

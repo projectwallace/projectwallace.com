@@ -19,7 +19,7 @@ test.describe('game play', () => {
 	})
 
 	test('accepts valid units', async ({ page }) => {
-		let input = page.getByLabel('Unit')
+		const input = page.getByLabel('Unit')
 
 		// Verify that we're starting off empty
 		await expect.soft(page.getByTestId('success-message')).not.toBeVisible()
@@ -43,7 +43,7 @@ test.describe('game play', () => {
 	})
 
 	test('rejects invalid units', async ({ page }) => {
-		let input = page.getByLabel('Unit')
+		const input = page.getByLabel('Unit')
 
 		// Fill in an invalid unit
 		await input.fill(`sup`)
@@ -60,12 +60,12 @@ test.describe('game play', () => {
 	})
 
 	test.fixme('shows congrats when you guessed all units', async ({ page }) => {
-		let input = page.getByLabel('Unit')
-		let submit = page.getByRole('button', { name: 'Guess' })
+		const input = page.getByLabel('Unit')
+		const submit = page.getByRole('button', { name: 'Guess' })
 
 		// Fill in all possible values
 		let index = 0
-		for (let unit of all) {
+		for (const unit of all) {
 			await input.fill(unit)
 			await submit.click()
 			await expect.soft(page.getByTestId('guess').first()).toHaveText(unit)

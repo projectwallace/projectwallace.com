@@ -71,7 +71,7 @@ function reorder_head(html: string): string {
 	return html.slice(0, head_start) + head + html.slice(head_end)
 }
 
-export const handle_head_order: Handle = function ({ event, resolve }) {
+export function handle_head_order({ event, resolve }: Parameters<Handle>[0]) {
 	let buffer = ''
 
 	return resolve(event, {

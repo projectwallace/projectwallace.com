@@ -29,7 +29,7 @@ test.describe('robots.txt', () => {
 	})
 
 	test('should have link to sitemap', async ({ page }) => {
-		let content = await page.locator('pre').first().textContent()
+		const content = await page.locator('pre').first().textContent()
 		expect(content).toContain('Sitemap: https://www.projectwallace.com/sitemap.txt')
 	})
 })

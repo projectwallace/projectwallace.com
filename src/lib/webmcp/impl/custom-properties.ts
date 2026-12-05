@@ -6,24 +6,26 @@ type Filter = 'all' | 'unused' | 'undeclared' | 'undeclared_with_fallback'
 type Args = CssInput & { filter?: Filter; search?: string }
 
 export async function run({ filter = 'all', search, ...input }: Args) {
-	let result = analyze(await resolve_css(input))
-	let query = search?.toLowerCase().trim() ?? ''
+	const result = analyze(await resolve_css(input))
+	const query = search?.toLowerCase().trim() ?? ''
 
 	// Mirrors the inspector's search: a leading `!` excludes matches
 	function matches(name: string) {
 		if (query === '' || query === '!') {
 			return true
 		}
-		let lower = name.toLowerCase()
+		const lower = name.toLowerCase()
 		return query.startsWith('!') ? !lower.includes(query.slice(1)) : lower.includes(query)
 	}
 
-	let sets = {
+	const sets = {
 		unused: result.unused,
 		undeclared: result.undeclared,
 		undeclared_with_fallback: result.undeclared_with_fallback
 	}
-	let names = (set: Set<string>) => Array.from(set).filter((name) => matches(name))
+	function names(set: Set<string>) {
+		return Array.from(set).filter((name) => matches(name))
+	}
 
 	if (filter !== 'all') {
 		return { [filter]: names(sets[filter]) }

@@ -15,26 +15,26 @@ function load_modules() {
 }
 
 function to_meta(filePath: string, mod: RecipeDocument): RecipeMeta {
-	let slug = to_slug(filePath)
+	const slug = to_slug(filePath)
 	require_frontmatter('Recipe', filePath, mod.metadata, ['title'])
 
 	return { slug, path: `/docs/recipes/${slug}`, title: mod.metadata.title }
 }
 
 export function get_recipe_list(): RecipeMeta[] {
-	let files = load_modules()
+	const files = load_modules()
 	return Object.entries(files).map(([filePath, mod]) => to_meta(filePath, mod))
 }
 
 export function get_recipe(slug: string): Recipe | undefined {
-	let files = load_modules()
-	let entry = Object.entries(files).find(([filePath]) => to_slug(filePath) === slug)
+	const files = load_modules()
+	const entry = Object.entries(files).find(([filePath]) => to_slug(filePath) === slug)
 
 	if (!entry) {
 		return undefined
 	}
 
-	let [filePath, mod] = entry
-	let meta = to_meta(filePath, mod)
+	const [filePath, mod] = entry
+	const meta = to_meta(filePath, mod)
 	return { ...meta, html: render_md(mod) }
 }

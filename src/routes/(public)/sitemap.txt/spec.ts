@@ -5,7 +5,7 @@ test('valid sitemap', async ({ page }) => {
 	await page.goto('/sitemap.txt', { waitUntil: 'domcontentloaded' })
 
 	// Expect a bunch of text-based entries
-	let sitemap = await page.locator('pre').first().textContent()
+	const sitemap = await page.locator('pre').first().textContent()
 	expect.soft(sitemap).toContain('https://www.projectwallace.com/analyze-css')
 	expect.soft(sitemap).toContain('https://www.projectwallace.com/get-css')
 	expect.soft(sitemap).toContain('https://www.projectwallace.com/css-code-quality')

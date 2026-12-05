@@ -3,7 +3,7 @@ function clamp(value: number, min: number, max: number) {
 }
 
 function is_in_bottom_screen_half(node: HTMLElement) {
-	let rect = node.getBoundingClientRect()
+	const rect = node.getBoundingClientRect()
 	return rect.bottom > window.innerHeight / 2
 }
 
@@ -44,7 +44,7 @@ export function create_keyboard_list({
 		// Enter or Space: select the focused option
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault()
-			let node = root.querySelector<HTMLElement>('[tabindex="0"]')
+			const node = root.querySelector<HTMLElement>('[tabindex="0"]')
 			if (node !== null) {
 				node.tabIndex = 0
 				node.focus()
@@ -59,7 +59,7 @@ export function create_keyboard_list({
 		// 3. Home: move focus and select the first option
 		// 4. End: move focus and select the last option
 		let new_index = active_index
-		let is_meta = event.metaKey || event.ctrlKey
+		const is_meta = event.metaKey || event.ctrlKey
 
 		if (event.key === 'ArrowDown') {
 			event.preventDefault()
@@ -85,13 +85,13 @@ export function create_keyboard_list({
 
 		if (new_index !== active_index) {
 			if (active_index !== -1) {
-				let node = root.querySelector<HTMLElement>('[tabindex="0"]')
+				const node = root.querySelector<HTMLElement>('[tabindex="0"]')
 				if (node !== null) {
 					node.tabIndex = -1
 				}
 			}
 			active_index = new_index
-			let node = root.childNodes[new_index] as HTMLElement | undefined
+			const node = root.childNodes[new_index] as HTMLElement | undefined
 			if (node !== undefined) {
 				node.tabIndex = 0
 				node.focus()
@@ -101,19 +101,19 @@ export function create_keyboard_list({
 	}
 
 	function on_root_click(event: MouseEvent) {
-		let target = (event.target as HTMLElement | null)?.closest('tr')
-		let index = target?.sectionRowIndex
+		const target = (event.target as HTMLElement | null)?.closest('tr')
+		const index = target?.sectionRowIndex
 
 		if (index === undefined) {
 			return
 		}
 
-		let old_node = root.childNodes[active_index] as HTMLElement | undefined
+		const old_node = root.childNodes[active_index] as HTMLElement | undefined
 		if (active_index !== -1 && old_node !== undefined) {
 			old_node.tabIndex = -1
 		}
 		active_index = index
-		let node = root.childNodes[active_index] as HTMLElement | undefined
+		const node = root.childNodes[active_index] as HTMLElement | undefined
 		if (node !== undefined) {
 			node.tabIndex = 0
 			node.focus()
@@ -143,12 +143,12 @@ export function create_keyboard_list({
 				child_count++
 
 				function on_item_click() {
-					let active_node = root.childNodes[active_index] as HTMLElement | undefined
+					const active_node = root.childNodes[active_index] as HTMLElement | undefined
 					if (active_index !== -1 && active_node !== undefined) {
 						active_node.tabIndex = -1
 					}
 					let i = 0
-					for (let item of root.childNodes) {
+					for (const item of root.childNodes) {
 						if (item === node) {
 							active_index = i
 							break

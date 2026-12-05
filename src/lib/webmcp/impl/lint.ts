@@ -5,12 +5,12 @@ export async function run({ css, url, prettify, preset }: CssInput & { preset?: 
 	if (typeof css !== 'string' && typeof url !== 'string') {
 		throw new TypeError('Provide either `css` or `url`')
 	}
-	let response = await fetch('/api/lint-css', {
+	const response = await fetch('/api/lint-css', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
 		body: JSON.stringify(typeof css === 'string' ? { css, preset } : { url, prettify, preset })
 	})
-	let data = (await response.json()) as { message?: string; css?: string }
+	const data = (await response.json()) as { message?: string; css?: string }
 	if (!response.ok) {
 		throw new Error(data.message ?? `Linting failed (HTTP ${response.status})`)
 	}

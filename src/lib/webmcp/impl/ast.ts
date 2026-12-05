@@ -8,7 +8,7 @@ type Args = {
 }
 
 export function run({ css, parse_atrule_preludes = true, parse_selectors = true, parse_values = true }: Args) {
-	let ast = parse(css, { parse_atrule_preludes, parse_selectors, parse_values })
+	const ast = parse(css, { parse_atrule_preludes, parse_selectors, parse_values })
 	// Same serialization as the "copy" button on /ast-explorer
 	return ast.clone({ locations: false })
 }

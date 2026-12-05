@@ -6,7 +6,7 @@ type PreferedColorScheme = 'light' | 'dark'
 type ExpectedScheme = Capitalize<Theme>
 type Item = [ExpectedScheme, PreferedColorScheme?, StoredTheme?]
 
-let matrix: Item[] = [
+const matrix: Item[] = [
 	['System', 'dark', undefined],
 	['System', 'light', undefined],
 	['Dark', 'dark', 'dark'],
@@ -20,7 +20,7 @@ let matrix: Item[] = [
 ]
 
 test.describe('stored theme and OS color scheme', () => {
-	for (let [expected_scheme, prefered_color_scheme, stored_theme] of matrix) {
+	for (const [expected_scheme, prefered_color_scheme, stored_theme] of matrix) {
 		test(`stored theme: ${stored_theme ?? 'none'}, OS: ${prefered_color_scheme ?? 'no-preference'}`, async ({
 			page,
 			context
@@ -40,8 +40,8 @@ test.describe('stored theme and OS color scheme', () => {
 
 			// The switcher should be set to the expected scheme
 			await page.getByRole('button', { name: 'Choose website theme' }).click()
-			let group = page.getByRole('group', { name: 'Pick a theme' })
-			let radio = group.getByRole('radio', { name: expected_scheme })
+			const group = page.getByRole('group', { name: 'Pick a theme' })
+			const radio = group.getByRole('radio', { name: expected_scheme })
 			await expect.soft(radio).toBeChecked()
 			await expect.soft(radio).toBeFocused()
 
@@ -56,7 +56,7 @@ test.describe('switching to a specific theme', () => {
 		await page.goto('/', { waitUntil: 'domcontentloaded' })
 		await expect(page).toBeHydrated()
 		await page.getByRole('button', { name: 'Choose website theme' }).click()
-		let [response] = await Promise.all([
+		const [response] = await Promise.all([
 			page.waitForResponse('/api/theme'),
 			page.getByRole('radio', { name: 'Dark' }).click()
 		])
@@ -71,8 +71,8 @@ test.describe('switching to a specific theme', () => {
 		await page.reload({ waitUntil: 'domcontentloaded' })
 
 		// Check that the cookie is set
-		let cookies = await context.cookies()
-		let theme_cookie = cookies.find((cookie) => cookie.name === 'theme')
+		const cookies = await context.cookies()
+		const theme_cookie = cookies.find((cookie) => cookie.name === 'theme')
 		expect(theme_cookie?.value).toBe('dark')
 	})
 })

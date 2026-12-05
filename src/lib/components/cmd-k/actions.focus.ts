@@ -30,7 +30,7 @@ export function focusable_children(node: HTMLElement) {
 
 	return {
 		first: (selector?: string) => {
-			for (let node of nodes) {
+			for (const node of nodes) {
 				if (!selector || node.matches(selector)) {
 					node.focus()
 					break
@@ -58,7 +58,7 @@ export function focusable_children(node: HTMLElement) {
 export function trap(node: HTMLElement, { reset_focus = true }: { reset_focus?: boolean } = {}) {
 	const previous = document.activeElement as HTMLElement
 
-	const handle_keydown = (e: KeyboardEvent) => {
+	function handle_keydown(e: KeyboardEvent) {
 		if (e.key === 'Tab') {
 			e.preventDefault()
 
