@@ -1,7 +1,7 @@
 import type { Locator } from '@playwright/test'
 import { test, expect } from '#tests/fixtures.ts'
 
-let mock_css = `a {
+const mock_css = `a {
 	--declared: #f00;
 	color: var(--undeclared, #f00);
 	color: var(--declared, var(--undeclared));
@@ -32,7 +32,7 @@ test('CSS without custom properties', async ({ page }) => {
 	await page.getByLabel('CSS to analyze').fill(`a { color: red; }`)
 	await page.getByRole('button', { name: 'Analyze CSS' }).click()
 
-	let property_count = await page.getByTestId('property-name').count()
+	const property_count = await page.getByTestId('property-name').count()
 	expect.soft(property_count).toBe(0)
 	await expect.soft(page.getByTestId('empty')).toBeVisible()
 })
@@ -55,17 +55,17 @@ test.describe('with css', () => {
 	})
 
 	test('filter buttons', async ({ page }) => {
-		let locations = page.getByTestId('property-location')
-		let unused_toggler = page.getByRole('button', { name: 'Unused: 1' })
-		let undefined_toggler = page.getByRole('button', { name: 'Undefined: 1' })
-		let undefined_with_fallback_toggler = page.getByRole('button', { name: 'Undefined with fallback: 1' })
+		const locations = page.getByTestId('property-location')
+		const unused_toggler = page.getByRole('button', { name: 'Unused: 1' })
+		const undefined_toggler = page.getByRole('button', { name: 'Undefined: 1' })
+		const undefined_with_fallback_toggler = page.getByRole('button', { name: 'Undefined with fallback: 1' })
 
 		// Starting state
 		await expect.soft(properties).toHaveCount(4)
 
 		// Locations are only rendered in the DOM once their property is expanded,
 		// so open every property and keep them open for the rest of the test
-		for (let property of await properties.all()) {
+		for (const property of await properties.all()) {
 			await property.click()
 		}
 
@@ -134,7 +134,7 @@ test.describe('with css', () => {
 		await page.getByRole('button', { name: 'Collapse all' }).click()
 
 		// Verify that the details are closed
-		for (let property of await properties.all()) {
+		for (const property of await properties.all()) {
 			await expect(property).toHaveAttribute('aria-expanded', 'false')
 		}
 	})
@@ -149,7 +149,7 @@ test.describe('with css', () => {
 		await page.getByRole('button', { name: 'Analyze CSS' }).click()
 
 		// Verify that the details are closed
-		for (let property of await properties.all()) {
+		for (const property of await properties.all()) {
 			await expect(property).toHaveAttribute('aria-expanded', 'false')
 		}
 	})
@@ -175,9 +175,9 @@ test.describe('with css', () => {
 
 			await expect.soft(properties).toHaveCount(2)
 
-			for (let property of await properties.all()) {
+			for (const property of await properties.all()) {
 				await expect.soft(property).toContainText('declared')
-				let match = property.locator('mark.match')
+				const match = property.locator('mark.match')
 				await expect.soft(match).toContainText('declared')
 				// Asserting on the computed style also makes Chromium compute the style of the <mark>.
 				// Without it, the `.match` rule is reported as uncovered by the CSS coverage because
@@ -190,7 +190,7 @@ test.describe('with css', () => {
 			// Show show properties that don't contain the word declared
 			await search_input.fill('!declared')
 
-			for (let property of await properties.all()) {
+			for (const property of await properties.all()) {
 				await expect.soft(property).not.toContainText('declared')
 			}
 
@@ -199,7 +199,7 @@ test.describe('with css', () => {
 
 			await expect.soft(properties).toHaveCount(4)
 
-			for (let property of await properties.all()) {
+			for (const property of await properties.all()) {
 				await expect.soft(property).not.toContainText('exist')
 			}
 		})
@@ -220,7 +220,7 @@ test.describe('with css', () => {
 			// Search for a property that doesn't exist
 			await search_input.fill('nonexistent')
 
-			let clear_button = page.getByRole('button', { name: 'Clear all' })
+			const clear_button = page.getByRole('button', { name: 'Clear all' })
 
 			await expect.soft(properties).toHaveCount(0)
 			await expect.soft(clear_button).toBeVisible()
@@ -240,7 +240,7 @@ test.describe('with css', () => {
 			// Search for a property that exists
 			await search_input.fill('declared')
 
-			let info = page.getByTestId('search-info')
+			const info = page.getByTestId('search-info')
 			await expect.soft(info).toBeVisible()
 			await expect.soft(info).toHaveText('2 properties shown, 2 hidden by search')
 		})
@@ -249,7 +249,7 @@ test.describe('with css', () => {
 			// Search for a property that exists
 			await search_input.fill('declared')
 
-			let clear_search = page.getByRole('button', { name: 'Clear search' })
+			const clear_search = page.getByRole('button', { name: 'Clear search' })
 			await expect.soft(clear_search).toBeVisible()
 
 			// Click the "clear all" button

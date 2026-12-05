@@ -5,9 +5,9 @@ import type { CssFeature } from '#lib/baseline/css-feature.ts'
 import { resolve_css, type CssInput } from '../css-input.ts'
 
 export async function run(args: CssInput) {
-	let usages = analyze(await resolve_css(args))
-	let summary = summarize_usages(usages)
-	let features = css_features as Record<string, CssFeature>
+	const usages = analyze(await resolve_css(args))
+	const summary = summarize_usages(usages)
+	const features = css_features as Record<string, CssFeature>
 
 	return {
 		summary: Object.fromEntries(

@@ -17,25 +17,25 @@ function to_loc(node: CSSNode): CssLocation {
  * The locations themselves are kept so a DevTools-style panel can jump to each occurrence.
  */
 export function analyze(css: string): Map<string, CssLocation[]> {
-	let ast = parse(css, {
+	const ast = parse(css, {
 		parse_atrule_preludes: false,
 		parse_selectors: true,
 		parse_values: true
 	})
-	let usages = new Map<string, CssLocation[]>()
-	let ancestors: AnyNode[] = []
+	const usages = new Map<string, CssLocation[]>()
+	const ancestors: AnyNode[] = []
 
 	traverse(ast, {
 		enter(node) {
-			let parent = ancestors.at(-1)
-			for (let compat_key of match_node(node, parent)) {
-				let feature_id = (compat_keys as Record<string, string>)[compat_key]
+			const parent = ancestors.at(-1)
+			for (const compat_key of match_node(node, parent)) {
+				const feature_id = (compat_keys as Record<string, string>)[compat_key]
 				if (!feature_id) {
 					continue
 				}
 
-				let loc = to_loc(node)
-				let locations = usages.get(feature_id)
+				const loc = to_loc(node)
+				const locations = usages.get(feature_id)
 				if (locations) {
 					locations.push(loc)
 				} else {

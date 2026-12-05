@@ -3,7 +3,7 @@ import { browsers, browser_families, type BrowserId } from './browsers.ts'
 
 describe('browsers', () => {
 	test('every browser has a display name', () => {
-		for (let id of Object.keys(browsers) as BrowserId[]) {
+		for (const id of Object.keys(browsers) as BrowserId[]) {
 			expect(typeof browsers[id]).toBe('string')
 			expect(browsers[id].length).toBeGreaterThan(0)
 		}
@@ -12,17 +12,17 @@ describe('browsers', () => {
 
 describe('browser_families', () => {
 	test('every family id is a known browser', () => {
-		for (let family of Object.values(browser_families)) {
-			for (let id of family.ids) {
+		for (const family of Object.values(browser_families)) {
+			for (const id of family.ids) {
 				expect(browsers[id]).toBeDefined()
 			}
 		}
 	})
 
 	test('every browser belongs to exactly one family', () => {
-		let seen = new Set<string>()
-		for (let family of Object.values(browser_families)) {
-			for (let id of family.ids) {
+		const seen = new Set<string>()
+		for (const family of Object.values(browser_families)) {
+			for (const id of family.ids) {
 				expect(seen.has(id)).toBe(false)
 				seen.add(id)
 			}

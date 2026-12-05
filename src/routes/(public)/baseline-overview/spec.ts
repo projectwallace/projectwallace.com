@@ -49,10 +49,10 @@ test.describe('with css', () => {
 	})
 
 	test('shows the Baseline status summary section', async ({ page }) => {
-		let summary_table = page.getByRole('table', { name: 'Baseline status summary' })
+		const summary_table = page.getByRole('table', { name: 'Baseline status summary' })
 		await expect.soft(summary_table).toBeVisible()
 
-		let rows = summary_table.getByRole('row')
+		const rows = summary_table.getByRole('row')
 		await expect
 			.soft(rows.filter({ has: page.getByRole('cell', { name: 'Widely available', exact: true }) }))
 			.toContainText('1')
@@ -71,8 +71,8 @@ test.describe('with css', () => {
 	test('shows the Usage per Baseline feature table with all detected features', async ({ page }) => {
 		await expect.soft(page.getByRole('heading', { name: 'Feature usage' })).toBeVisible()
 
-		let feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
-		let feature_rows = feature_table.locator('tbody tr')
+		const feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
+		const feature_rows = feature_table.locator('tbody tr')
 
 		await expect.soft(feature_rows).toHaveCount(3)
 		await expect.soft(feature_rows.filter({ hasText: ':focus-visible' })).toHaveCount(1)
@@ -81,8 +81,8 @@ test.describe('with css', () => {
 	})
 
 	test('filters the Usage per Baseline feature table by Baseline status', async ({ page }) => {
-		let feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
-		let feature_rows = feature_table.locator('tbody tr')
+		const feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
+		const feature_rows = feature_table.locator('tbody tr')
 
 		await expect.soft(page.getByRole('radio', { name: 'All (3)' })).toBeChecked()
 		await expect.soft(feature_rows).toHaveCount(3)
@@ -104,7 +104,7 @@ test.describe('with css', () => {
 	})
 
 	test('sorts the Usage per Baseline feature table when clicking a column header', async ({ page }) => {
-		let feature_header = page.getByRole('columnheader', { name: 'Feature', exact: true })
+		const feature_header = page.getByRole('columnheader', { name: 'Feature', exact: true })
 
 		// The table starts out sorted by "Count", so "Feature" has no aria-sort yet
 		await expect.soft(feature_header).not.toHaveAttribute('aria-sort')
@@ -117,16 +117,16 @@ test.describe('with css', () => {
 	})
 
 	test('opens devtools and shows the inspector when clicking a feature row', async ({ page }) => {
-		let feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
-		let feature_rows = feature_table.locator('tbody tr')
-		let devtools = page.getByTestId('devtools')
-		let inspector_tab = devtools.getByTestId('inspector')
+		const feature_table = page.getByRole('table', { name: 'Usage per Baseline feature' })
+		const feature_rows = feature_table.locator('tbody tr')
+		const devtools = page.getByTestId('devtools')
+		const inspector_tab = devtools.getByTestId('inspector')
 
 		// Devtools are closed initially
 		await expect.soft(inspector_tab).not.toBeVisible()
 		await expect.soft(devtools.getByRole('tab').getByText('Inspector')).toHaveAttribute('data-state', 'inactive')
 
-		let row = feature_rows.first()
+		const row = feature_rows.first()
 		await expect.soft(row).toHaveAttribute('aria-selected', 'false')
 		await row.click()
 

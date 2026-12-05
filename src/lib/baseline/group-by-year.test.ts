@@ -2,7 +2,9 @@ import { describe, test, expect, vi } from 'vitest'
 import type { CssFeature } from './css-feature.ts'
 import type { CssLocation } from '#lib/css-location.ts'
 
-const loc = (offset: number): CssLocation => ({ line: 1, column: offset + 1, offset, length: 1 })
+function loc(offset: number): CssLocation {
+	return { line: 1, column: offset + 1, offset, length: 1 }
+}
 
 const fixture_features: Record<string, CssFeature> = {
 	'high-2018': {
@@ -33,12 +35,12 @@ const { group_by_year, EDGE_LAUNCH_DATE, FIRST_BASELINE_YEAR } = await import('.
 
 describe('group_by_year', () => {
 	test('counts a widely-available feature under its high-date year', () => {
-		let by_year = group_by_year(new Map([['high-2018', [loc(0)]]]))
+		const by_year = group_by_year(new Map([['high-2018', [loc(0)]]]))
 		expect(by_year.get('2018')).toEqual({ features: 1, count: 1, locations: [loc(0)] })
 	})
 
 	test('sums features and usages across multiple features in the same year', () => {
-		let by_year = group_by_year(
+		const by_year = group_by_year(
 			new Map([
 				['high-2018', [loc(0)]],
 				['high-2020', [loc(1), loc(2)]]
@@ -49,37 +51,37 @@ describe('group_by_year', () => {
 	})
 
 	test('excludes features whose low date is the Edge-launch artifact', () => {
-		let by_year = group_by_year(new Map([['edge-artifact', [loc(0)]]]))
+		const by_year = group_by_year(new Map([['edge-artifact', [loc(0)]]]))
 		expect(by_year.get('2019')).toEqual({ features: 0, count: 0, locations: [] })
 	})
 
 	test('excludes features that are not widely available', () => {
-		let by_year = group_by_year(
+		const by_year = group_by_year(
 			new Map([
 				['newly', [loc(0)]],
 				['limited', [loc(1)]]
 			])
 		)
-		for (let counts of by_year.values()) {
+		for (const counts of by_year.values()) {
 			expect(counts.features).toBe(0)
 		}
 	})
 
 	test('unknown feature ids are ignored', () => {
-		let by_year = group_by_year(new Map([['does-not-exist', [loc(0)]]]))
-		for (let counts of by_year.values()) {
+		const by_year = group_by_year(new Map([['does-not-exist', [loc(0)]]]))
+		for (const counts of by_year.values()) {
 			expect(counts.features).toBe(0)
 		}
 	})
 
 	test('every year from FIRST_BASELINE_YEAR through the current year is present, even with zero counts', () => {
-		let by_year = group_by_year(new Map())
-		let last_year = new Date().getFullYear()
-		let years = Array.from(by_year.keys())
+		const by_year = group_by_year(new Map())
+		const last_year = new Date().getFullYear()
+		const years = Array.from(by_year.keys())
 		expect(years).toEqual(
 			Array.from({ length: last_year - FIRST_BASELINE_YEAR + 1 }, (_, i) => String(FIRST_BASELINE_YEAR + i))
 		)
-		for (let counts of by_year.values()) {
+		for (const counts of by_year.values()) {
 			expect(counts).toEqual({ features: 0, count: 0, locations: [] })
 		}
 	})

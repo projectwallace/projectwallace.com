@@ -32,10 +32,10 @@ export async function get_css(url: string): Promise<CSSOrigin[]> {
 		throw new CssFetchApiError('Get CSS API Error while fetching CSS: ' + response.statusText)
 	}
 
-	let data = (await response.json()) as CSSOrigin[] | { error: ServerError }
+	const data = (await response.json()) as CSSOrigin[] | { error: ServerError }
 
 	if ('error' in data) {
-		let error = data.error
+		const error = data.error
 
 		if (error.statusCode === 404) {
 			throw new UrlNotFoundError('URL not found. The server responded with HTTP 404. Is the URL publicly accessible?')

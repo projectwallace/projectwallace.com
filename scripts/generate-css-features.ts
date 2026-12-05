@@ -23,12 +23,12 @@ for (const [id, feature] of Object.entries(features)) {
 	// membership can't tell CSS features apart from JS/HTML/SVG ones. Its
 	// `compat_features` can though: any feature with at least one `css.*`
 	// key genuinely has CSS surface worth tracking.
-	let css_compat_keys = (feature.compat_features ?? []).filter((key) => key.startsWith('css.'))
+	const css_compat_keys = (feature.compat_features ?? []).filter((key) => key.startsWith('css.'))
 	if (css_compat_keys.length === 0) {
 		continue
 	}
 
-	let baseline = feature.status.baseline as Baseline
+	const baseline = feature.status.baseline as Baseline
 
 	css_features[id] = {
 		name: feature.name,

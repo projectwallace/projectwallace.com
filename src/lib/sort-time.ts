@@ -1,7 +1,7 @@
 import { convert } from '@projectwallace/css-time-sort'
 
 export function validate(time: string) {
-	let normalized = convert(time)
+	const normalized = convert(time)
 	if (normalized < 0) {
 		return false
 	}

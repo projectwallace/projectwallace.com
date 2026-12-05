@@ -19,8 +19,8 @@ test.describe('pane resizer', () => {
 	})
 
 	test('shows the resizer handle on hover', async ({ page }) => {
-		let resizer = page.locator('[data-pane-resizer]')
-		let handle = resizer.locator('.pane-resizer')
+		const resizer = page.locator('[data-pane-resizer]')
+		const handle = resizer.locator('.pane-resizer')
 		await expect(resizer).toBeVisible()
 		await expect(handle).toHaveCSS('opacity', '0')
 
@@ -29,8 +29,8 @@ test.describe('pane resizer', () => {
 	})
 
 	test('shows the resizer handle on focus', async ({ page }) => {
-		let resizer = page.locator('[data-pane-resizer]')
-		let handle = resizer.locator('.pane-resizer')
+		const resizer = page.locator('[data-pane-resizer]')
+		const handle = resizer.locator('.pane-resizer')
 		await expect(handle).toHaveCSS('opacity', '0')
 
 		await resizer.focus()
@@ -38,13 +38,13 @@ test.describe('pane resizer', () => {
 	})
 
 	test('resizes panes when dragging the resizer', async ({ page }) => {
-		let resizer = page.locator('[data-pane-resizer]')
-		let first_pane = page.locator('[data-pane]').first()
-		let initial_width = (await first_pane.boundingBox())!.width
+		const resizer = page.locator('[data-pane-resizer]')
+		const first_pane = page.locator('[data-pane]').first()
+		const initial_width = (await first_pane.boundingBox())!.width
 		await resizer.scrollIntoViewIfNeeded()
-		let box = (await resizer.boundingBox())!
-		let x = box.x + box.width / 2
-		let y = box.y + box.height / 2
+		const box = (await resizer.boundingBox())!
+		const x = box.x + box.width / 2
+		const y = box.y + box.height / 2
 
 		await page.mouse.move(x, y)
 		await page.mouse.down()
@@ -55,9 +55,9 @@ test.describe('pane resizer', () => {
 	})
 
 	test('resizes panes with the keyboard', async ({ page }) => {
-		let resizer = page.locator('[data-pane-resizer]')
-		let first_pane = page.locator('[data-pane]').first()
-		let initial_width = (await first_pane.boundingBox())!.width
+		const resizer = page.locator('[data-pane-resizer]')
+		const first_pane = page.locator('[data-pane]').first()
+		const initial_width = (await first_pane.boundingBox())!.width
 
 		await resizer.focus()
 		await page.keyboard.press('ArrowRight')

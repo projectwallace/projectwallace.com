@@ -27,7 +27,7 @@ export function diff_css(old_css: string, new_css: string): StructuredPatch {
 	old_css = format(old_css)
 	new_css = format(new_css)
 
-	let patch = structuredPatch(`CSS@old`, `CSS@new`, old_css, new_css)
+	const patch = structuredPatch(`CSS@old`, `CSS@new`, old_css, new_css)
 
 	if (!patch) {
 		return {
@@ -40,18 +40,18 @@ export function diff_css(old_css: string, new_css: string): StructuredPatch {
 	let lines_added = 0
 	let lines_removed = 0
 
-	let hunks = patch.hunks.map((hunk) => {
+	const hunks = patch.hunks.map((hunk) => {
 		let old_line_number = hunk.oldStart
 		let new_line_number = hunk.newStart
-		let lines: Line[] = []
+		const lines: Line[] = []
 
-		for (let line of hunk.lines) {
+		for (const line of hunk.lines) {
 			if (line === '\\ No newline at end of file') {
 				continue
 			}
 
-			let added = line.charCodeAt(0) === 43 // +
-			let deleted = line.charCodeAt(0) === 45 // -
+			const added = line.charCodeAt(0) === 43 // +
+			const deleted = line.charCodeAt(0) === 45 // -
 
 			if (!added && !deleted) {
 				old_line_number++

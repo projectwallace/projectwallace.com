@@ -121,7 +121,7 @@ test.describe('interaction', () => {
 		await page.getByRole('button', { name: 'Analyze CSS' }).click()
 
 		// Verify that all rules are shown at first
-		let rules = page.getByTestId('quality-rule')
+		const rules = page.getByTestId('quality-rule')
 		await expect.soft(rules).toHaveCount(20)
 
 		// Filter by 'Maintainability'

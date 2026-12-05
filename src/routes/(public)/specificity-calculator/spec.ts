@@ -29,11 +29,11 @@ test.describe('without preloading', () => {
 
 		// Fill in a selector
 		await input.fill(`#myId .myClass myElement`)
-		let specificity = page.locator('main dl')
+		const specificity = page.locator('main dl')
 
 		// Verify that Specificity is shown
 		await expect.soft(specificity).toBeVisible()
-		let parts = specificity.locator('dd')
+		const parts = specificity.locator('dd')
 
 		// Verify that Specificity is correct
 		await expect.soft(parts.nth(0)).toHaveText('1')
@@ -48,16 +48,16 @@ test.describe('without preloading', () => {
 		await input.fill(`#myId .myClass myElement, .another`)
 
 		// Verify that Specificity is correct
-		let specificities = page.locator('dl')
-		let expected_specificities = [
+		const specificities = page.locator('dl')
+		const expected_specificities = [
 			[1, 1, 1],
 			[0, 1, 0]
 		]
 		let index = 0
-		for (let specificity of await specificities.all()) {
+		for (const specificity of await specificities.all()) {
 			await expect.soft(specificity).toBeVisible()
 
-			let parts = specificity.locator('dd')
+			const parts = specificity.locator('dd')
 
 			for (let i = 0; i < 3; i++) {
 				await expect.soft(parts.nth(i)).toHaveText(expected_specificities[index][i].toString())
@@ -123,7 +123,7 @@ test.describe('with preloading', () => {
 
 	test('shows an error message for invalid selectors', async ({ page }) => {
 		await page.goto('/specificity-calculator?selectors=1234', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('Selectors to analyze')
+		const input = page.getByLabel('Selectors to analyze')
 
 		await expect(input).toHaveValue('1234')
 		await expect(input).toHaveAccessibleErrorMessage(ERROR_MESSAGE)

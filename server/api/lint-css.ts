@@ -66,7 +66,8 @@ export async function handle_lint_css(request: Request): Promise<Response> {
 	const preset: Preset =
 		raw_preset && (presets as readonly string[]).includes(raw_preset) ? (raw_preset as Preset) : DEFAULT_PRESET
 
-	let rules: NonNullable<Config['rules']> = PRESET_MAP[preset] ?? (Object.create(null) as NonNullable<Config['rules']>)
+	const rules: NonNullable<Config['rules']> =
+		PRESET_MAP[preset] ?? (Object.create(null) as NonNullable<Config['rules']>)
 
 	const start = performance.now()
 	let lint_result: Awaited<ReturnType<typeof stylelint.lint>>
