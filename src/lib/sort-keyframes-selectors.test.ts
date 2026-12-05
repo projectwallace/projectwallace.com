@@ -28,8 +28,8 @@ describe('sort', () => {
 	})
 
 	test('should sort values in ascending order', () => {
-		let actual = ['10%', 'from', '100%', '20.5%', 'to'].sort(sort_keyframe_selectors)
-		let expected = ['from', '10%', '20.5%', '100%', 'to']
+		const actual = ['10%', 'from', '100%', '20.5%', 'to'].sort(sort_keyframe_selectors)
+		const expected = ['from', '10%', '20.5%', '100%', 'to']
 		expect.soft(actual).toEqual(expected)
 	})
 })

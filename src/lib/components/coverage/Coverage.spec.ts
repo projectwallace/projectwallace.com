@@ -29,22 +29,22 @@ test.describe('loading example file', () => {
 		await expect.soft(page.getByTestId('pre-css')).toBeVisible()
 
 		// Table header: no sorting applied
-		let header = table.getByRole('row').first()
-		let url_column = header.getByRole('columnheader').nth(0)
+		const header = table.getByRole('row').first()
+		const url_column = header.getByRole('columnheader').nth(0)
 		await expect.soft(url_column).toHaveAccessibleName('URL')
 		await expect.soft(url_column).not.toHaveAttribute('aria-sort')
-		let size_column = header.getByRole('columnheader').nth(1)
+		const size_column = header.getByRole('columnheader').nth(1)
 		await expect.soft(size_column).toHaveAccessibleName('Total size')
 		await expect.soft(size_column).not.toHaveAttribute('aria-sort')
-		let line_count_column = header.getByRole('columnheader').nth(2)
+		const line_count_column = header.getByRole('columnheader').nth(2)
 		await expect.soft(line_count_column).toHaveAccessibleName('Lines')
 		await expect.soft(line_count_column).not.toHaveAttribute('aria-sort')
-		let coverage_column = header.getByRole('columnheader').nth(3)
+		const coverage_column = header.getByRole('columnheader').nth(3)
 		await expect.soft(coverage_column).toHaveAccessibleName('Coverage')
 		await expect.soft(coverage_column).not.toHaveAttribute('aria-sort')
 
 		// Row contents:
-		let first_row = table.getByRole('row').nth(1)
+		const first_row = table.getByRole('row').nth(1)
 		await expect
 			.soft(first_row.getByRole('cell').nth(0))
 			.toHaveAccessibleName('https://www.projectwallace.com/_app/immutable/assets/0.BBE7cspC.css')
@@ -55,11 +55,11 @@ test.describe('loading example file', () => {
 		// Elements in correct state:
 		await expect.soft(table.getByRole('row').nth(1)).toHaveAttribute('aria-selected', 'true')
 		await expect.soft(table.getByRole('row').nth(2)).toHaveAttribute('aria-selected', 'false')
-		let css_content = await page.getByTestId('pre-css').textContent()
+		const css_content = await page.getByTestId('pre-css').textContent()
 		expect.soft(css_content).toContain('.logo.svelte-1jiwtxp {')
 
 		// Pre has correct coverage applied
-		let ranges = page.locator('.css-slide .line-number-range')
+		const ranges = page.locator('.css-slide .line-number-range')
 		await expect.soft(ranges.nth(0)).not.toHaveClass(/uncovered/)
 		await expect.soft(ranges.nth(1)).toHaveClass(/uncovered/)
 		await expect.soft(ranges.nth(2)).not.toHaveClass(/uncovered/)
@@ -71,25 +71,25 @@ test.describe('loading example file', () => {
 	})
 
 	test('selecting a row', async ({ page }) => {
-		let row = table.getByRole('row').nth(2)
+		const row = table.getByRole('row').nth(2)
 		await row.click()
 		await expect.soft(row).toHaveAttribute('aria-selected', 'true')
 		await expect.soft(table.getByRole('row').nth(1)).toHaveAttribute('aria-selected', 'false')
-		let css_content = await page.getByTestId('pre-css').textContent()
+		const css_content = await page.getByTestId('pre-css').textContent()
 		expect.soft(css_content).toContain('table.svelte-gxaf12 {')
 	})
 
 	test('sorting by URL', async ({ page }) => {
-		let header = table.getByRole('row').first()
-		let url_header = header.getByRole('columnheader').nth(0)
+		const header = table.getByRole('row').first()
+		const url_header = header.getByRole('columnheader').nth(0)
 		await url_header.click()
 		await expect.soft(url_header).toHaveAttribute('aria-sort', 'descending')
-		let first_row = table.getByRole('row').nth(1)
+		const first_row = table.getByRole('row').nth(1)
 		await expect.soft(first_row).toHaveAttribute('aria-selected', 'true')
 		await expect
 			.soft(first_row.getByRole('cell').nth(0))
 			.toHaveAccessibleName('https://www.projectwallace.com/_app/immutable/assets/Textarea.D3Oc5lUl.css')
-		let css_content = await page.getByTestId('pre-css').textContent()
+		const css_content = await page.getByTestId('pre-css').textContent()
 		expect.soft(css_content).toContain('textarea.svelte-g7hyhb {')
 
 		// Click the same column again to reverse the sort
@@ -102,11 +102,11 @@ test.describe('loading example file', () => {
 	})
 
 	test('sorting by total size', async ({ page }) => {
-		let header = table.getByRole('row').first()
-		let size_header = header.getByRole('columnheader').nth(1)
+		const header = table.getByRole('row').first()
+		const size_header = header.getByRole('columnheader').nth(1)
 		await size_header.click()
 		await expect.soft(size_header).toHaveAttribute('aria-sort', 'descending')
-		let first_row = table.getByRole('row').nth(1)
+		const first_row = table.getByRole('row').nth(1)
 		await expect.soft(first_row).toHaveAttribute('aria-selected', 'true')
 		await expect
 			.soft(first_row.getByRole('cell').nth(0))
@@ -126,11 +126,11 @@ test.describe('loading example file', () => {
 	})
 
 	test('sorting by coverage', async ({ page }) => {
-		let header = table.getByRole('row').first()
-		let coverage_header = header.getByRole('columnheader').nth(3)
+		const header = table.getByRole('row').first()
+		const coverage_header = header.getByRole('columnheader').nth(3)
 		await coverage_header.click()
 		await expect.soft(coverage_header).toHaveAttribute('aria-sort', 'descending')
-		let first_row = table.getByRole('row').nth(1)
+		const first_row = table.getByRole('row').nth(1)
 		await expect.soft(first_row).toHaveAttribute('aria-selected', 'true')
 		await expect
 			.soft(first_row.getByRole('cell').nth(0))

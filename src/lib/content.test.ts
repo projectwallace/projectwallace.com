@@ -25,7 +25,7 @@ test('require_frontmatter throws a descriptive error for missing or empty keys',
 })
 
 test('render_md returns the rendered body', () => {
-	const component = () => {}
+	function component() {}
 	const html = render_md({ metadata: {}, default: component as unknown as { render: () => unknown } })
 	expect(html).toBe('<p>rendered</p>')
 	expect(render).toHaveBeenCalledWith(component, { props: {} })

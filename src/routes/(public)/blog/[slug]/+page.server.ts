@@ -1,13 +1,13 @@
 import { error } from '@sveltejs/kit'
 import { get_post, get_post_list } from '../posts.ts'
-import type { PageServerLoad } from './$types'
+import type { PageServerLoadEvent } from './$types'
 
-export const load: PageServerLoad = ({ params }) => {
-	let post = get_post(params.slug)
+export function load({ params }: PageServerLoadEvent) {
+	const post = get_post(params.slug)
 
 	if (post) {
-		let posts = get_post_list()
-		let popular = posts
+		const posts = get_post_list()
+		const popular = posts
 			.filter(({ slug }) => ['css-complexity', 'making-analyze-css-render-6x-faster'].includes(slug))
 			.map((post) => ({
 				path: post.path,

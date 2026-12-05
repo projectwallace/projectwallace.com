@@ -244,15 +244,15 @@ test.describe('URL with layers', () => {
 		await expect.soft(page.getByTestId('no-layers-found')).not.toBeVisible()
 
 		// Check if the layers are displayed
-		let layers = page.getByTestId('layer')
+		const layers = page.getByTestId('layer')
 		await expect(layers).toHaveCount(15)
 	})
 
 	test('Opens devtools when clicking a specific layer', async ({ page }) => {
 		// Check that devtools are shown in closed state
-		let layers = page.getByTestId('layer')
-		let devtools = page.getByTestId('devtools')
-		let inspector_tab = devtools.getByTestId('inspector')
+		const layers = page.getByTestId('layer')
+		const devtools = page.getByTestId('devtools')
+		const inspector_tab = devtools.getByTestId('inspector')
 
 		// Check that the devtools are hidden
 		await expect.soft(inspector_tab).not.toBeVisible()

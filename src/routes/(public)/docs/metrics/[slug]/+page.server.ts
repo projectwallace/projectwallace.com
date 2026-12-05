@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit'
 import { get_metric } from '../metrics.ts'
-import type { PageServerLoad } from './$types'
+import type { PageServerLoadEvent } from './$types'
 
-export const load: PageServerLoad = ({ params }) => {
+export function load({ params }: PageServerLoadEvent) {
 	const page = get_metric(params.slug)
 
 	if (page === undefined) {

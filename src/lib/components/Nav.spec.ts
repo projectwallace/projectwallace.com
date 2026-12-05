@@ -20,7 +20,7 @@ test.describe('Main Nav', () => {
 	})
 
 	test('shows the current page highlighted', async ({ page }) => {
-		let links = page.getByRole('navigation').getByRole('list').getByRole('link')
+		const links = page.getByRole('navigation').getByRole('list').getByRole('link')
 		await expect(links.nth(active_page_index)).toHaveAttribute('aria-current', 'page')
 	})
 
@@ -28,10 +28,10 @@ test.describe('Main Nav', () => {
 		await page.setViewportSize(large_screen_dimensions)
 
 		// Check that all nav items are visible
-		let links = page.getByRole('navigation').getByRole('list').getByRole('link')
+		const links = page.getByRole('navigation').getByRole('list').getByRole('link')
 		await expect.soft(links).toHaveCount(items.length)
 
-		for (let link of await links.all()) {
+		for (const link of await links.all()) {
 			await expect.soft(link).toBeVisible()
 		}
 
@@ -43,7 +43,7 @@ test.describe('Main Nav', () => {
 		await page.setViewportSize(small_screen_dimensions)
 
 		// Check that not all nav items are visible
-		let links = page.getByRole('navigation').getByRole('list').getByRole('link')
+		const links = page.getByRole('navigation').getByRole('list').getByRole('link')
 		await expect.soft(links).toHaveCount(nav_items_visible_on_small_screen)
 
 		// Check that the popover trigger is visible
@@ -61,7 +61,7 @@ test.describe('Main Nav', () => {
 		await expect.soft(trigger).toBeVisible()
 
 		// Focus the first nav item
-		let links = page.getByRole('navigation').getByRole('list').getByRole('link')
+		const links = page.getByRole('navigation').getByRole('list').getByRole('link')
 		await links.nth(nav_items_visible_on_small_screen - 1).focus()
 		await page.keyboard.press('Tab')
 
@@ -78,7 +78,7 @@ test.describe('Main Nav', () => {
 		await expect.soft(trigger).toHaveAttribute('aria-expanded', 'true')
 
 		// Check that popover contains all remaining nav items
-		let links = popover.getByRole('link')
+		const links = popover.getByRole('link')
 		await expect.soft(links).toHaveCount(items.length - nav_items_visible_on_small_screen)
 	})
 
@@ -87,7 +87,7 @@ test.describe('Main Nav', () => {
 		await trigger.click()
 
 		// Click a nav item
-		let link = popover.getByRole('link').nth(1)
+		const link = popover.getByRole('link').nth(1)
 		await link.click()
 
 		// Check that the popover is not visible
@@ -106,10 +106,10 @@ test.describe('Main Nav', () => {
 		await page.setViewportSize(large_screen_dimensions)
 
 		// Check that all nav items are visible
-		let links = page.getByRole('navigation').getByRole('list').getByRole('link')
+		const links = page.getByRole('navigation').getByRole('list').getByRole('link')
 		await expect.soft(links).toHaveCount(items.length)
 
-		for (let link of await links.all()) {
+		for (const link of await links.all()) {
 			await expect.soft(link).toBeVisible()
 		}
 

@@ -5,7 +5,7 @@ type Project = {
 	icon?: string
 }
 
-let projects = [
+const projects = [
 	{
 		title: 'CSS Analyzer',
 		description: 'Analytics for CSS.',

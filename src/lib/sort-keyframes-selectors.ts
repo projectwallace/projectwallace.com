@@ -7,7 +7,7 @@ export function normalize(selector: string) {
 		return Number(selector.substring(0, selector.length - 1))
 	}
 
-	let value = selector.toLowerCase()
+	const value = selector.toLowerCase()
 	if (value === 'from') {
 		return 0
 	}
@@ -19,8 +19,8 @@ export function normalize(selector: string) {
 }
 
 export function sort(a: string, b: string) {
-	let A = normalize(a)
-	let B = normalize(b)
+	const A = normalize(a)
+	const B = normalize(b)
 
 	if (A === B) {
 		if (a.toLowerCase() === 'from') {

@@ -16,8 +16,8 @@ test('does SEO well', async ({ page }) => {
 })
 
 let copy_button: Locator
-let fixture = `h1 { color: red; font-size: 1em; }`
-let minified = `h1{color:red;font-size:1em}`
+const fixture = `h1 { color: red; font-size: 1em; }`
+const minified = `h1{color:red;font-size:1em}`
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/minify-css', { waitUntil: 'domcontentloaded' })
@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('shows minified output', async ({ page }) => {
-	let output = page.getByLabel('Minified CSS')
+	const output = page.getByLabel('Minified CSS')
 	await expect.soft(output).toHaveText('')
 
 	// Fill in some CSS
@@ -45,8 +45,8 @@ test('allows minified CSS to be copied', async ({ page, context }) => {
 	// Check the clipboard
 	await context.grantPermissions(['clipboard-write', 'clipboard-read'])
 	await copy_button.click()
-	let clipboard_contents = await page.evaluate(async () => {
-		let txt = await navigator.clipboard.readText()
+	const clipboard_contents = await page.evaluate(async () => {
+		const txt = await navigator.clipboard.readText()
 		return txt
 	})
 	expect(clipboard_contents).toBe(minified)
@@ -55,27 +55,27 @@ test('allows minified CSS to be copied', async ({ page, context }) => {
 test.describe('URL hash state', () => {
 	test('no hash shows empty input', async ({ page }) => {
 		await page.goto('/minify-css', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect(input).toHaveValue('')
 	})
 
 	test('changing input updates hash', async ({ page }) => {
 		await page.goto('/minify-css', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await input.fill(fixture)
 		await page.waitForURL(`/minify-css#${encodeHash(fixture)}`)
 		await expect(page).toHaveURL(`/minify-css#${encodeHash(fixture)}`)
 	})
 
 	test('opening page with hash shows prefilled input and minified output', async ({ page }) => {
-		let hash = encodeHash(fixture)
+		const hash = encodeHash(fixture)
 		await page.goto('about:blank')
 		await page.goto(`/minify-css#${hash}`, { waitUntil: 'domcontentloaded' })
 
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect.soft(input).toHaveValue(fixture)
 
-		let output = page.getByLabel('Minified CSS')
+		const output = page.getByLabel('Minified CSS')
 		await expect.soft(output).toHaveText(minified)
 	})
 
@@ -83,10 +83,10 @@ test.describe('URL hash state', () => {
 		await page.goto('about:blank')
 		await page.goto('/minify-css#invalid-base64-!!!', { waitUntil: 'domcontentloaded' })
 
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect.soft(input).toHaveValue('')
 
-		let output = page.getByLabel('Minified CSS')
+		const output = page.getByLabel('Minified CSS')
 		await expect.soft(output).toHaveText('')
 	})
 })

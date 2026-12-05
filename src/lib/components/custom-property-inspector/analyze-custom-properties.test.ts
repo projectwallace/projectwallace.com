@@ -2,7 +2,7 @@ import { test, expect } from 'vitest'
 import { analyze } from './analyze-custom-properties.ts'
 
 test('unused property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		--unused: 1;
 	}`)
@@ -14,7 +14,7 @@ test('unused property', () => {
 })
 
 test('undeclared property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: var(--undeclared);
 	}`)
@@ -26,7 +26,7 @@ test('undeclared property', () => {
 })
 
 test('undeclared property with fallback', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: var(--undeclared, red);
 	}`)
@@ -38,7 +38,7 @@ test('undeclared property with fallback', () => {
 })
 
 test('undeclared property with undefined custom property as fallback', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: var(--undeclared, var(--undeclared-2));
 	}`)
@@ -51,7 +51,7 @@ test('undeclared property with undefined custom property as fallback', () => {
 })
 
 test('undeclared property with defined custom property as fallback', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		--declared: 1;
 		color: var(--undeclared, var(--declared));
@@ -64,7 +64,7 @@ test('undeclared property with defined custom property as fallback', () => {
 })
 
 test('undeclared property with empty fallback', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: var(--undeclared, );
 	}`)
@@ -76,7 +76,7 @@ test('undeclared property with empty fallback', () => {
 })
 
 test('unused @property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	@property --unused {
 		initial-value: 1;
 		syntax: '<integer>';
@@ -89,7 +89,7 @@ test('unused @property', () => {
 })
 
 test('used @property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	@property --used {
 		initial-value: 1;
 		syntax: '<integer>';
@@ -108,7 +108,7 @@ test('used @property', () => {
 })
 
 test('declared and used property is not flagged', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		--used: 1;
 		color: var(--used);
@@ -121,7 +121,7 @@ test('declared and used property is not flagged', () => {
 })
 
 test('collects every declaration and usage of a property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	a {
 		--x: 1;
 		color: var(--x);
@@ -131,14 +131,14 @@ test('collects every declaration and usage of a property', () => {
 		background: var(--x);
 	}`)
 	expect(actual.all.size).toBe(1)
-	let locations = actual.all.get('--x')!
+	const locations = actual.all.get('--x')!
 	expect(locations).toHaveLength(4)
 	// in source order
 	expect(locations.map((loc) => loc.line)).toEqual([3, 4, 7, 8])
 })
 
 test('ignores regular declarations and var() without a custom property', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: red;
 		width: calc(1px + 2px);
@@ -151,7 +151,7 @@ test('ignores regular declarations and var() without a custom property', () => {
 })
 
 test('finds properties inside at-rules and nested rules', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	@media (min-width: 10px) {
 		@layer base {
 			x {
@@ -169,7 +169,7 @@ test('finds properties inside at-rules and nested rules', () => {
 })
 
 test('custom properties are case-sensitive', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		--Color: red;
 		color: var(--color);
@@ -180,7 +180,7 @@ test('custom properties are case-sensitive', () => {
 })
 
 test('a property used with and without a fallback counts as having a fallback', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		color: var(--undeclared);
 		background: var(--undeclared, red);
@@ -191,7 +191,7 @@ test('a property used with and without a fallback counts as having a fallback', 
 })
 
 test('declared property with a fallback is not flagged as undeclared', () => {
-	let actual = analyze(`
+	const actual = analyze(`
 	x {
 		--declared: 1;
 		color: var(--declared, red);
@@ -202,7 +202,7 @@ test('declared property with a fallback is not flagged as undeclared', () => {
 })
 
 test('empty input', () => {
-	let actual = analyze('')
+	const actual = analyze('')
 	expect(actual.all.size).toBe(0)
 	expect(actual.unused.size).toBe(0)
 	expect(actual.undeclared.size).toBe(0)

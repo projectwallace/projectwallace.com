@@ -32,7 +32,7 @@ test.describe('CMD+K', () => {
 		await expect.soft(links).toHaveCount(LINK_COUNT)
 		await expect.soft(items).toHaveCount(ITEM_COUNT)
 
-		for (let shortcut of await items.all()) {
+		for (const shortcut of await items.all()) {
 			await expect.soft(shortcut).toBeVisible()
 		}
 	})

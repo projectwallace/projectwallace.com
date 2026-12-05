@@ -13,13 +13,13 @@ import { match_node } from './match-node.ts'
 
 /** Parses `css` and returns match_node's result for every node matched by `predicate`. */
 function match_where(css: string, predicate: (node: AnyNode) => boolean) {
-	let ast = parse(css, { parse_atrule_preludes: false, parse_selectors: true, parse_values: true })
-	let results: string[] = []
-	let ancestors: AnyNode[] = []
+	const ast = parse(css, { parse_atrule_preludes: false, parse_selectors: true, parse_values: true })
+	const results: string[] = []
+	const ancestors: AnyNode[] = []
 
 	traverse(ast, {
 		enter(node) {
-			let parent = ancestors[ancestors.length - 1]
+			const parent = ancestors[ancestors.length - 1]
 			if (predicate(node)) {
 				results.push(...match_node(node, parent))
 			}
@@ -82,7 +82,7 @@ describe('match_node', () => {
 	})
 
 	test('a node with no compat mapping returns an empty array', () => {
-		let ast = parse('a { gap: 1px }', { parse_atrule_preludes: false, parse_selectors: true, parse_values: true })
+		const ast = parse('a { gap: 1px }', { parse_atrule_preludes: false, parse_selectors: true, parse_values: true })
 		expect(match_node(ast)).toEqual([])
 	})
 })

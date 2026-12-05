@@ -20,7 +20,7 @@ export async function resolve_css({ css, url, prettify }: CssInput): Promise<str
 	}
 
 	if (typeof css !== 'string') {
-		let origins = await get_css(encodeURIComponent(url!))
+		const origins = await get_css(encodeURIComponent(url!))
 		css = origins.map((origin) => origin.css).join('\n')
 	}
 

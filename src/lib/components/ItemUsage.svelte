@@ -2,7 +2,7 @@
 	import CssSlide from '#lib/components/CssSlide.svelte'
 	import { format_number } from '#lib/format-number.ts'
 	import Empty from '#lib/components/Empty.svelte'
-	import { create_keyboard_list } from './use-keyboard-list.svelte'
+	import { create_keyboard_list } from './use-keyboard-list.svelte.ts'
 	import { get_css_state } from '#lib/css-state.svelte.ts'
 	import { highlight_css } from '#lib/components/use-css-highlight.ts'
 

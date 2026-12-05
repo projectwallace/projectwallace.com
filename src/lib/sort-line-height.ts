@@ -7,7 +7,7 @@ export function normalize_line_height(value: string): number {
 		return 1.5 * BASE_FONT_SIZE
 	}
 
-	let parsed = parseFloat(value)
+	const parsed = parseFloat(value)
 	if (Number.isNaN(parsed)) {
 		return MAX
 	}

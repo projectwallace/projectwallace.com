@@ -26,7 +26,7 @@ export class CssState {
 
 	#join_origins() {
 		let blob = ''
-		for (let i of this.enabled_origins) {
+		for (const i of this.enabled_origins) {
 			blob += this.origins[i].css
 		}
 		return this.should_prettify ? format(blob) : blob

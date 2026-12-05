@@ -15,9 +15,9 @@ const NO_MATCH: string[] = []
  * Covers only top-level properties, at-rules, selectors and functions readable directly off the node. */
 export function match_node(node: AnyNode, parent?: AnyNode): string[] {
 	if (is_declaration(node)) {
-		let property = node.property.toLowerCase()
-		let keys = [`css.properties.${property}`]
-		let value = node.value
+		const property = node.property.toLowerCase()
+		const keys = [`css.properties.${property}`]
+		const value = node.value
 		if (value && is_value(value) && value.first_child && is_identifier(value.first_child)) {
 			keys.push(`css.properties.${property}.${value.first_child.name.toLowerCase()}`)
 		}
@@ -33,7 +33,7 @@ export function match_node(node: AnyNode, parent?: AnyNode): string[] {
 	}
 
 	if (is_function(node)) {
-		let name = node.name.toLowerCase()
+		const name = node.name.toLowerCase()
 
 		// `type()` is reused as syntax both by `attr()`'s advanced type argument
 		// (CSS Values 5) and by `@function`'s parameter type hints (CSS Functions

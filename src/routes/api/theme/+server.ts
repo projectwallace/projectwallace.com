@@ -1,6 +1,8 @@
 export const prerender = false
 
 import { handle_theme } from '#server/api/theme.ts'
-import type { RequestHandler } from './$types'
+import type { RequestEvent } from './$types'
 
-export const POST: RequestHandler = ({ request }) => handle_theme(request)
+export function POST({ request }: RequestEvent) {
+	return handle_theme(request)
+}

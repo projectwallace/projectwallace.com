@@ -2,7 +2,7 @@ import type { Locator } from '@playwright/test'
 import { expect, test } from '#tests/fixtures.ts'
 import type { CSSOrigin } from '#lib/css-origins.ts'
 
-let fixture = [
+const fixture = [
 	{
 		type: 'link',
 		href: 'https://example.com/test.css',
@@ -48,7 +48,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('clicking an item in the keyboard list focuses the element', async ({ page }) => {
-	let row = table.getByRole('row').first()
+	const row = table.getByRole('row').first()
 	await row.click()
 	await page.pause()
 	await expect.soft(row).toBeFocused()
@@ -92,7 +92,7 @@ test.describe('navigating the list', () => {
 	})
 
 	test('pressing Tab moves focus to the next item', async ({ page }) => {
-		let row = table.getByRole('row').first()
+		const row = table.getByRole('row').first()
 		await row.click()
 		await page.keyboard.press('Tab')
 		await expect.soft(page.locator('#specificity').locator('.scroller')).toBeFocused()
@@ -109,7 +109,7 @@ test.describe('navigating the list', () => {
 })
 
 test('pressing Enter selects the focused item', async ({ page: _page }) => {
-	let row = table.getByRole('row').first()
+	const row = table.getByRole('row').first()
 	await row.click()
 	await row.press('ArrowDown')
 	await row.press('Enter')
@@ -118,14 +118,14 @@ test('pressing Enter selects the focused item', async ({ page: _page }) => {
 })
 
 test('pressing Space selects the focused item', async ({ page: _page }) => {
-	let row = table.getByRole('row').first()
+	const row = table.getByRole('row').first()
 	await row.click()
 	await row.press(' ')
 	await expect.soft(row).toHaveAttribute('aria-selected', 'true')
 })
 
 test.fixme('tabbing into the list focuses the first item', async ({ page }) => {
-	let radio = page.getByRole('radio', { name: 'Ruleset sizes' })
+	const radio = page.getByRole('radio', { name: 'Ruleset sizes' })
 	await radio.scrollIntoViewIfNeeded()
 	await radio.click()
 	await radio.press('Tab') // tab into table scroller
@@ -134,7 +134,7 @@ test.fixme('tabbing into the list focuses the first item', async ({ page }) => {
 })
 
 test('tabbing into the list with an active item focuses the active item instead of the first', async ({ page }) => {
-	let row = table.getByRole('row').nth(2)
+	const row = table.getByRole('row').nth(2)
 	await row.click()
 	await expect.soft(row).toBeFocused()
 	await row.press('Tab')

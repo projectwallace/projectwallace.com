@@ -50,12 +50,12 @@ test.describe('navigation', () => {
 
 	test('each navigation link works', async ({ page }) => {
 		// Verify that the whole report is shown
-		for (let section of nav) {
-			let element = page.locator('#' + section.id)
+		for (const section of nav) {
+			const element = page.locator('#' + section.id)
 			await expect.soft(element, `Expect "#${section.id}" to be on the page`).toHaveCount(1)
 
-			for (let sub_section of section.items) {
-				let element = page.locator('#' + sub_section.id)
+			for (const sub_section of section.items) {
+				const element = page.locator('#' + sub_section.id)
 				await expect.soft(element, `Expect "#${sub_section.id}" to be on the page`).toHaveCount(1)
 			}
 		}
@@ -63,7 +63,7 @@ test.describe('navigation', () => {
 
 	test('shows/hides the navigation using keyboard shortcut', async ({ page }) => {
 		// Verify nav is shown
-		let navigation = page.getByRole('navigation', { name: 'Navigate this page' })
+		const navigation = page.getByRole('navigation', { name: 'Navigate this page' })
 		await expect.soft(navigation).toBeVisible()
 
 		// Toggle the nav
@@ -225,7 +225,7 @@ test.describe('Raw input mode', () => {
 
 	test('submits raw form with CMD+Enter', async ({ page }) => {
 		// Fill in some CSS
-		let textarea = page.getByLabel('CSS to analyze')
+		const textarea = page.getByLabel('CSS to analyze')
 		await textarea.fill(`h1{color:red;font-size:1em;}`)
 		await textarea.press('Meta+Enter')
 
@@ -240,7 +240,7 @@ test.describe('Raw input mode', () => {
 
 		await page.getByRole('tab', { name: 'Paste CSS' }).click()
 
-		let textarea = page.getByLabel('CSS to analyze')
+		const textarea = page.getByLabel('CSS to analyze')
 		await textarea.press('Meta+Enter')
 
 		// Verify that Report is not shown
@@ -261,7 +261,7 @@ test.describe('File input mode', () => {
 		await page.getByLabel('File to analyze').setInputFiles([file_fixture_1])
 
 		// Verify that the file preview is shown
-		let previews = page.getByTestId('file-preview')
+		const previews = page.getByTestId('file-preview')
 		await expect.soft(previews).toBeVisible()
 		await expect.soft(previews).toHaveCount(1)
 
@@ -278,7 +278,7 @@ test.describe('File input mode', () => {
 		await page.getByLabel('File to analyze').setInputFiles([file_fixture_1, file_fixture_2])
 
 		// Verify that the file previews are shown
-		let previews = page.getByTestId('file-preview')
+		const previews = page.getByTestId('file-preview')
 		await expect.soft(previews.first()).toBeVisible()
 		await expect.soft(previews).toHaveCount(2)
 
@@ -412,8 +412,8 @@ test('allows to expand ShowMore components', async ({ page }) => {
 	await page.getByRole('tab', { name: 'Paste CSS' }).click()
 	const NUM_LINES = 100
 
-	let textarea = page.getByLabel('CSS to analyze')
-	let css = `
+	const textarea = page.getByLabel('CSS to analyze')
+	const css = `
 		test {
 			${Array.from({ length: NUM_LINES }, (_, i) => `property-${i}: initial;\n`).join('')}
 		}
@@ -424,11 +424,11 @@ test('allows to expand ShowMore components', async ({ page }) => {
 	// Report is now shown, scroll to the 'properties' section
 	await page.getByRole('navigation', { name: 'Navigate this page' }).getByRole('link', { name: 'Properties' }).click()
 
-	let button = page.getByRole('button', { name: 'Show more' })
+	const button = page.getByRole('button', { name: 'Show more' })
 	await expect(button).toBeVisible()
 
-	let panel = page.locator('#properties')
-	let table_rows = panel.getByRole('table').locator('tr')
+	const panel = page.locator('#properties')
+	const table_rows = panel.getByRole('table').locator('tr')
 	await expect(table_rows).toHaveCount(15) // 14 data rows + 1 header
 
 	await button.click()

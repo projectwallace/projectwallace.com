@@ -1,7 +1,7 @@
 import { expect, test } from '#tests/fixtures.ts'
 import type { CSSOrigin } from '#lib/css-origins.ts'
 
-let fixture = [
+const fixture = [
 	{
 		type: 'link',
 		href: 'https://example.com/test.css',
@@ -29,21 +29,21 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('Always shows devtools tabs', async ({ page }) => {
-		let devtools = page.getByTestId('devtools')
-		let tabs = devtools.getByRole('tablist')
+		const devtools = page.getByTestId('devtools')
+		const tabs = devtools.getByRole('tablist')
 		await expect.soft(tabs).toBeVisible()
 		await expect.soft(tabs).toBeInViewport({ ratio: 1 })
 	})
 
 	test('Tab Panels are initially hidden', async ({ page }) => {
-		let devtools = page.getByTestId('devtools')
+		const devtools = page.getByTestId('devtools')
 		await expect(devtools.getByRole('tabpanel')).toHaveCount(0)
 	})
 
 	test('Click a tab opens the devtools and marks the clicked tab as active', async ({ page }) => {
-		let devtools = page.getByTestId('devtools')
-		let tabs = devtools.getByRole('tab')
-		let panels = devtools.getByRole('tabpanel')
+		const devtools = page.getByTestId('devtools')
+		const tabs = devtools.getByRole('tab')
+		const panels = devtools.getByRole('tabpanel')
 		await tabs.nth(0).click()
 
 		await expect.soft(tabs.nth(0)).toHaveAttribute('data-state', 'active')
@@ -51,9 +51,9 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('Clicking a not-current tab switches to that tab', async ({ page }) => {
-		let devtools = page.getByTestId('devtools')
-		let tabs = devtools.getByRole('tab')
-		let panels = devtools.getByRole('tabpanel', { includeHidden: true })
+		const devtools = page.getByTestId('devtools')
+		const tabs = devtools.getByRole('tab')
+		const panels = devtools.getByRole('tabpanel', { includeHidden: true })
 
 		// Open the first tab
 		await tabs.nth(0).click()
@@ -71,10 +71,10 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('Pressing arrow keys cycles through the tabs', async ({ page }) => {
-		let main = page.getByRole('main')
-		let devtools = main.getByTestId('devtools')
-		let tabs = devtools.getByRole('tab')
-		let panels = devtools.getByRole('tabpanel', { includeHidden: true })
+		const main = page.getByRole('main')
+		const devtools = main.getByTestId('devtools')
+		const tabs = devtools.getByRole('tab')
+		const panels = devtools.getByRole('tabpanel', { includeHidden: true })
 
 		// Open the first tab and press ArrowRight
 		await tabs.nth(0).click()
@@ -93,10 +93,10 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('clicking the Close button hides all panels', async ({ page }) => {
-		let main = page.getByRole('main')
-		let devtools = main.getByTestId('devtools')
-		let tabs = devtools.getByRole('tab')
-		let panels = devtools.getByRole('tabpanel')
+		const main = page.getByRole('main')
+		const devtools = main.getByTestId('devtools')
+		const tabs = devtools.getByRole('tab')
+		const panels = devtools.getByRole('tabpanel')
 
 		await tabs.nth(0).click()
 		await main.getByTestId('close-devtools').click()
@@ -105,10 +105,10 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('Devtools close when analyzing a new URL', async ({ page }) => {
-		let main = page.getByRole('main')
-		let devtools = main.getByTestId('devtools')
-		let tabs = devtools.getByRole('tab')
-		let panels = devtools.getByRole('tabpanel')
+		const main = page.getByRole('main')
+		const devtools = main.getByTestId('devtools')
+		const tabs = devtools.getByRole('tab')
+		const panels = devtools.getByRole('tabpanel')
 
 		// Open devtools
 		await tabs.nth(0).click()
@@ -130,10 +130,10 @@ test.describe('DevTools Panel', () => {
 	})
 
 	test('Click + drag resize button resizes the devtools', async ({ page }) => {
-		let devtools = page.getByTestId('devtools')
+		const devtools = page.getByTestId('devtools')
 		await devtools.getByRole('tab').first().click()
-		let resize_button = devtools.getByLabel('Resize devtools')
-		let initial_size = await devtools.boundingBox()
+		const resize_button = devtools.getByLabel('Resize devtools')
+		const initial_size = await devtools.boundingBox()
 
 		await resize_button.dragTo(resize_button, {
 			force: true,
@@ -143,7 +143,7 @@ test.describe('DevTools Panel', () => {
 			}
 		})
 
-		let new_size = await devtools.boundingBox()
+		const new_size = await devtools.boundingBox()
 		expect.soft(new_size!.y).toBeGreaterThan(initial_size!.y)
 	})
 

@@ -30,7 +30,7 @@ test('scrapes CSS on a valid URL', async ({ page }) => {
 	await page.goto('/get-css', { waitUntil: 'domcontentloaded' })
 	await expect(page).toBeHydrated()
 
-	let output = page.getByTestId('pre-css')
+	const output = page.getByTestId('pre-css')
 
 	// Verify that we're starting off empty
 	await expect.soft(page.getByLabel('URL to crawl')).toHaveValue('')

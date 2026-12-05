@@ -2,7 +2,7 @@
 	import Empty from './Empty.svelte'
 	import Table from './Table.svelte'
 	import LintPre from './LintPre.svelte'
-	import { create_keyboard_list, type OnChange } from './use-keyboard-list.svelte'
+	import { create_keyboard_list, type OnChange } from './use-keyboard-list.svelte.ts'
 	import type { Warning } from 'stylelint'
 	import Button from './Button.svelte'
 	import CopyButton from '#lib/components/CopyButton.svelte'
@@ -102,7 +102,7 @@
 		}
 	})
 
-	const on_change: OnChange = ({ active_index }) => {
+	function on_change({ active_index }: Parameters<OnChange>[0]) {
 		active_item = active_index
 	}
 
