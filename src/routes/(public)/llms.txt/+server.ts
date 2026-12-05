@@ -84,8 +84,8 @@ const ONE_OFF_TOOLS: Link[] = [
 ]
 
 function section(heading: string, links: Link[]) {
-	let items = links.map(({ title, url, description }) => {
-		let href = url.startsWith('http') ? url : SITE_ORIGIN + url
+	const items = links.map(({ title, url, description }) => {
+		const href = url.startsWith('http') ? url : SITE_ORIGIN + url
 		return `- [${title}](${href})${description ? `: ${description}` : ''}`
 	})
 	return `## ${heading}\n\n${items.join('\n')}`
@@ -96,13 +96,13 @@ function one_line(text: string) {
 }
 
 export function GET() {
-	let metric_count = get_metric_list().length
-	let recipes: Link[] = get_recipe_list().map((recipe) => ({ title: recipe.title, url: recipe.path }))
-	let posts: Link[] = get_post_list()
+	const metric_count = get_metric_list().length
+	const recipes: Link[] = get_recipe_list().map((recipe) => ({ title: recipe.title, url: recipe.path }))
+	const posts: Link[] = get_post_list()
 		.slice(0, LATEST_POSTS)
 		.map((post) => ({ title: post.title, url: post.path, description: one_line(post.excerpt) }))
 
-	let body = [
+	const body = [
 		'# Project Wallace',
 		'> Free online CSS tools and documentation: analyze, lint, format and diff CSS, extract design tokens and track CSS complexity. No account needed, no personal data collected.',
 		`Analyzer, linter, design tokens, code quality and scraper pages accept \`?url=<page URL>\` (and \`&prettify=0\` or \`&prettify=1\`) to run on a live site, e.g. ${SITE_ORIGIN}/analyze-css?url=https://example.com\n\nIn a WebMCP-capable browser the site also registers its tools as WebMCP tools: ${tools.map((tool) => tool.name).join(', ')}.`,
