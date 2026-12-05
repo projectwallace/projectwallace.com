@@ -29,7 +29,7 @@ test.describe('without preloading', () => {
 
 		// Fill in a selector
 		await input.fill(`#myId .myClass myElement`)
-		let complexity = page.getByTestId('complexity-result')
+		const complexity = page.getByTestId('complexity-result')
 
 		// Verify that Specificity is shown
 		await expect.soft(complexity).toBeVisible()
@@ -41,10 +41,10 @@ test.describe('without preloading', () => {
 
 		// Fill in selectors
 		await input.fill(`#myId .myClass myElement, [test] [test] [test]`)
-		let complexity = page.getByTestId('complexity-result')
+		const complexity = page.getByTestId('complexity-result')
 
 		// Verify that Specificity is shown
-		for (let result of await complexity.all()) {
+		for (const result of await complexity.all()) {
 			await expect.soft(result).toBeVisible()
 			await expect.soft(result).toHaveText('5')
 		}
@@ -88,16 +88,16 @@ test.describe('with preloading', () => {
 		await page.goto('/selector-complexity?selector=main%2C+%23test', { waitUntil: 'domcontentloaded' })
 
 		await expect.soft(page.getByLabel('Selector to analyze')).toHaveValue('main, #test')
-		let result = page.getByTestId('complexity-result')
+		const result = page.getByTestId('complexity-result')
 
-		for (let complexity of await result.all()) {
+		for (const complexity of await result.all()) {
 			await expect.soft(complexity).toBeVisible()
 		}
 	})
 
 	test('shows an error message for invalid selectors', async ({ page }) => {
 		await page.goto('/selector-complexity?selector=1234', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('Selector to analyze')
+		const input = page.getByLabel('Selector to analyze')
 
 		await expect.soft(input).toHaveValue('1234')
 		await expect.soft(input).toHaveAccessibleErrorMessage(ERROR_MESSAGE)

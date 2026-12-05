@@ -2,7 +2,7 @@ import type { Locator, Page } from '@playwright/test'
 import { test, expect } from '#tests/fixtures.ts'
 import type { CSSOrigin } from '#lib/css-origins.ts'
 
-let fixture = [
+const fixture = [
 	{
 		type: 'link',
 		href: 'https://example.com/test.css',
@@ -57,12 +57,12 @@ test('shows the network panel', async ({ page }) => {
 	await expect(page.getByTestId('network-panel')).toBeVisible()
 
 	// Origins are shown
-	let origins = page.locator('.network-body tbody').getByRole('row')
+	const origins = page.locator('.network-body tbody').getByRole('row')
 	await expect.soft(origins.first()).toBeVisible()
 	await expect.soft(origins).toHaveCount(fixture.length)
 
 	// Each origin shows all the data
-	for (let origin of await origins.all()) {
+	for (const origin of await origins.all()) {
 		await expect.soft(origin.getByLabel('Link to origin')).not.toBeEmpty()
 		await expect.soft(origin.getByLabel('type')).not.toBeEmpty()
 		await expect.soft(origin.getByLabel('filesize')).not.toBeEmpty()
@@ -101,7 +101,7 @@ test.describe('Unchecking a single origin', () => {
 	})
 
 	test('Marks the "select all" checkbox as indeterminate', async ({ page }) => {
-		let check_all = page.getByLabel('Toggle all sources')
+		const check_all = page.getByLabel('Toggle all sources')
 		await expect(check_all).toBeChecked({ indeterminate: true })
 
 		// Turn the origin back on
@@ -112,8 +112,8 @@ test.describe('Unchecking a single origin', () => {
 })
 
 test('Toggle-all-checkbox updates footer and checks or unchecks all origins', async ({ page }) => {
-	let check_all = page.getByLabel('Toggle all sources')
-	let total = page.getByTestId('network-origins-count')
+	const check_all = page.getByLabel('Toggle all sources')
+	const total = page.getByTestId('network-origins-count')
 
 	// Uncheck all items
 	await check_all.click()
@@ -127,11 +127,11 @@ test('Toggle-all-checkbox updates footer and checks or unchecks all origins', as
 })
 
 test('Unchecking all origins marks the "select all" checkbox as unchecked', async ({ page }) => {
-	let check_all = page.getByLabel('Toggle all sources')
-	let rows = page.locator('.network-body tbody').getByRole('row')
+	const check_all = page.getByLabel('Toggle all sources')
+	const rows = page.locator('.network-body tbody').getByRole('row')
 	// Uncheck all items
-	for (let row of await rows.all()) {
-		let checkbox = row.getByRole('checkbox')
+	for (const row of await rows.all()) {
+		const checkbox = row.getByRole('checkbox')
 		await checkbox.uncheck()
 	}
 	// Check that the "select all" checkbox is unchecked
@@ -162,8 +162,8 @@ test.describe('Inspecting an origin', () => {
 
 	test('Shows the pane resizer handle on hover and focus', async ({ page }) => {
 		await first_origin.click()
-		let resizer = page.locator('[data-pane-resizer]')
-		let handle = resizer.locator('.pane-resizer')
+		const resizer = page.locator('[data-pane-resizer]')
+		const handle = resizer.locator('.pane-resizer')
 		// The layout shift after clicking can put the resizer under the pointer
 		await page.mouse.move(0, 0)
 		await expect(handle).toHaveCSS('opacity', '0')
@@ -180,13 +180,13 @@ test.describe('Inspecting an origin', () => {
 
 	test('Resizes the panes by dragging the pane resizer', async ({ page }) => {
 		await first_origin.click()
-		let resizer = page.locator('[data-pane-resizer]')
-		let first_pane = page.locator('[data-pane]').first()
+		const resizer = page.locator('[data-pane-resizer]')
+		const first_pane = page.locator('[data-pane]').first()
 		await resizer.scrollIntoViewIfNeeded()
-		let initial_width = (await first_pane.boundingBox())!.width
-		let box = (await resizer.boundingBox())!
-		let x = box.x + box.width / 2
-		let y = box.y + box.height / 2
+		const initial_width = (await first_pane.boundingBox())!.width
+		const box = (await resizer.boundingBox())!
+		const x = box.x + box.width / 2
+		const y = box.y + box.height / 2
 
 		await page.mouse.move(x, y)
 		await page.mouse.down()
@@ -197,7 +197,7 @@ test.describe('Inspecting an origin', () => {
 	})
 
 	test('Shift+clicking an origin opens the HTML/CSS in a new tab', async ({ context }) => {
-		let new_page_promise: Promise<Page> = new Promise((resolve) => {
+		const new_page_promise: Promise<Page> = new Promise((resolve) => {
 			context.once('page', resolve)
 		})
 
@@ -205,8 +205,8 @@ test.describe('Inspecting an origin', () => {
 		await first_origin.click({ modifiers: ['Shift'] })
 
 		// Check that the new tab is opened
-		let new_page = await new_page_promise
-		let pages = context.pages()
+		const new_page = await new_page_promise
+		const pages = context.pages()
 		expect.soft(pages).toHaveLength(2)
 		if ('url' in fixture[0]) {
 			expect.soft(new_page.url()).toContain(fixture[0].url)
@@ -225,8 +225,8 @@ test.describe('Inspecting an origin', () => {
 
 		await context.grantPermissions(['clipboard-write', 'clipboard-read'])
 		await css_slide.getByRole('button', { name: 'Copy CSS' }).click()
-		let clipboard_text = await page.evaluate(async () => {
-			let txt = await navigator.clipboard.readText()
+		const clipboard_text = await page.evaluate(async () => {
+			const txt = await navigator.clipboard.readText()
 			return txt
 		})
 		expect(clipboard_text).toBe('test-link-element {}')
@@ -240,8 +240,8 @@ test.describe('Inspecting an origin', () => {
 		await css_slide.getByRole('button', { name: 'Format CSS' }).click()
 		// Hacky way to get the formatted CSS
 		await css_slide.getByRole('button', { name: 'Copy CSS' }).click()
-		let clipboard_text = await page.evaluate(async () => {
-			let txt = await navigator.clipboard.readText()
+		const clipboard_text = await page.evaluate(async () => {
+			const txt = await navigator.clipboard.readText()
 			return txt
 		})
 		expect(clipboard_text).toBe('test-link-element {}')

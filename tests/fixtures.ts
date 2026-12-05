@@ -14,21 +14,21 @@ export const test = base_test.extend<Fixtures>({
 			await page.coverage.startCSSCoverage()
 			await use()
 			// stop after test
-			let coverage = await page.coverage.stopCSSCoverage()
+			const coverage = await page.coverage.stopCSSCoverage()
 			// build unique human-readable file name
 			// titlePath gives [file, describe, test]
-			let parts = testInfo.titlePath.map(
+			const parts = testInfo.titlePath.map(
 				(s) =>
 					s
 						.replaceAll(/\s+|\/|\./g, '-') // spaces or / → -
 						.replaceAll(/[^a-zA-Z0-9-_]/g, '') // remove other invalid chars
 						.toLowerCase() // lowercase
 			)
-			let file_name = parts.join('-') + '.json'
+			const file_name = parts.join('-') + '.json'
 
-			let dir = path.join(process.cwd(), 'css-coverage')
+			const dir = path.join(process.cwd(), 'css-coverage')
 			await fs.mkdir(dir, { recursive: true })
-			let file_path = path.join(dir, file_name)
+			const file_path = path.join(dir, file_name)
 
 			await fs.writeFile(file_path, JSON.stringify(coverage))
 
@@ -62,7 +62,7 @@ export const expect = base_expect.extend({
 	},
 
 	async toHaveH1(page: Page) {
-		let h1 = await page.getByRole('heading', { level: 1 }).all()
+		const h1 = await page.getByRole('heading', { level: 1 }).all()
 
 		if (h1.length !== 1) {
 			return {
@@ -71,7 +71,7 @@ export const expect = base_expect.extend({
 			}
 		}
 
-		let text = await h1[0].innerText()
+		const text = await h1[0].innerText()
 
 		if (text.length === 0) {
 			return {
@@ -87,7 +87,7 @@ export const expect = base_expect.extend({
 	},
 
 	async toHaveSeoTitle(page: Page) {
-		let titles = await page.locator('head title').all()
+		const titles = await page.locator('head title').all()
 
 		if (titles.length !== 1) {
 			return {
@@ -96,7 +96,7 @@ export const expect = base_expect.extend({
 			}
 		}
 
-		let text = await titles[0].innerText()
+		const text = await titles[0].innerText()
 
 		if (text.length === 0) {
 			return {
@@ -112,7 +112,7 @@ export const expect = base_expect.extend({
 	},
 
 	async toHaveCanonical(page: Page, { trailing_slash = false } = {}) {
-		let canonicals = await page.locator('head link[rel*=canonical]').all()
+		const canonicals = await page.locator('head link[rel*=canonical]').all()
 
 		if (canonicals.length !== 1) {
 			return {
@@ -122,7 +122,7 @@ export const expect = base_expect.extend({
 			}
 		}
 
-		let href = await canonicals.at(0)?.getAttribute('href')
+		const href = await canonicals.at(0)?.getAttribute('href')
 
 		if (href?.length === 0) {
 			return {
@@ -145,7 +145,7 @@ export const expect = base_expect.extend({
 	},
 
 	async toHaveMetaDescription(page: Page) {
-		let descriptions = await page.locator('head meta[name=description]').all()
+		const descriptions = await page.locator('head meta[name=description]').all()
 
 		if (descriptions.length !== 1) {
 			return {
@@ -155,7 +155,7 @@ export const expect = base_expect.extend({
 			}
 		}
 
-		let content = await descriptions.at(0)?.getAttribute('content')
+		const content = await descriptions.at(0)?.getAttribute('content')
 
 		if (content?.length === 0) {
 			return {
@@ -171,7 +171,7 @@ export const expect = base_expect.extend({
 	},
 
 	async toHaveOpenGraphImage(page: Page) {
-		let images = await page.locator('head meta[property="og:image"]').all()
+		const images = await page.locator('head meta[property="og:image"]').all()
 
 		if (images.length !== 1) {
 			return {
@@ -181,7 +181,7 @@ export const expect = base_expect.extend({
 			}
 		}
 
-		let content = await images.at(0)?.getAttribute('content')
+		const content = await images.at(0)?.getAttribute('content')
 
 		if (content?.length === 0) {
 			return {

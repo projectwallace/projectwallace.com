@@ -31,8 +31,8 @@ export function enhancedImgDefaults({ max_width, effort }: Options): Plugin {
 				return
 			}
 
-			let query_start = source.indexOf('?')
-			let params = new URLSearchParams(source.slice(query_start + 1))
+			const query_start = source.indexOf('?')
+			const params = new URLSearchParams(source.slice(query_start + 1))
 			if (!params.has('enhanced')) {
 				return
 			}

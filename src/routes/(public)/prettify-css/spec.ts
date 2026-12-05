@@ -16,8 +16,8 @@ test('does SEO well', async ({ page }) => {
 })
 
 let copy_button: Locator
-let fixture = `h1 { color: red; font-size: 1em; }`
-let prettified = `h1 {\n\tcolor: red;\n\tfont-size: 1em;\n}`
+const fixture = `h1 { color: red; font-size: 1em; }`
+const prettified = `h1 {\n\tcolor: red;\n\tfont-size: 1em;\n}`
 
 test.beforeEach(async ({ page }) => {
 	await page.goto('/prettify-css')
@@ -25,7 +25,7 @@ test.beforeEach(async ({ page }) => {
 })
 
 test('prettifies css', async ({ page }) => {
-	let output = page.getByTestId('pre-css')
+	const output = page.getByTestId('pre-css')
 
 	await expect.soft(output).toHaveText('')
 
@@ -46,8 +46,8 @@ test('allows prettified CSS to be copied', async ({ page, context }) => {
 	// Check the clipboard
 	await context.grantPermissions(['clipboard-write', 'clipboard-read'])
 	await copy_button.click()
-	let clipboard_contents = await page.evaluate(async () => {
-		let txt = await navigator.clipboard.readText()
+	const clipboard_contents = await page.evaluate(async () => {
+		const txt = await navigator.clipboard.readText()
 		return txt
 	})
 	expect(clipboard_contents).toBe(prettified)
@@ -72,7 +72,7 @@ test.describe('indentation settings', () => {
 	})
 
 	test('does not crash when indent size input is empty', async ({ page }) => {
-		let errors: string[] = []
+		const errors: string[] = []
 		page.on('pageerror', (exception) => {
 			errors.push(exception.message)
 		})
@@ -86,28 +86,28 @@ test.describe('indentation settings', () => {
 test.describe('URL hash state', () => {
 	test('no hash shows empty input', async ({ page }) => {
 		await page.goto('/prettify-css', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect(input).toHaveValue('')
 	})
 
 	test('changing input updates hash', async ({ page }) => {
 		await page.goto('/prettify-css', { waitUntil: 'domcontentloaded' })
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await input.fill(fixture)
-		let expected_url = `/prettify-css#${encodeHash({ css: fixture, use_spaces: false, indent_size: 2 })}`
+		const expected_url = `/prettify-css#${encodeHash({ css: fixture, use_spaces: false, indent_size: 2 })}`
 		await page.waitForURL(expected_url)
 		await expect(page).toHaveURL(expected_url)
 	})
 
 	test('opening page with hash shows prefilled input and prettified output', async ({ page }) => {
-		let hash = encodeHash({ css: fixture, use_spaces: false, indent_size: 2 })
+		const hash = encodeHash({ css: fixture, use_spaces: false, indent_size: 2 })
 		await page.goto('about:blank')
 		await page.goto(`/prettify-css#${hash}`, { waitUntil: 'domcontentloaded' })
 
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect.soft(input).toHaveValue(fixture)
 
-		let output = page.getByTestId('pre-css')
+		const output = page.getByTestId('pre-css')
 		await expect.soft(output).toHaveText(prettified)
 	})
 
@@ -115,10 +115,10 @@ test.describe('URL hash state', () => {
 		await page.goto('about:blank')
 		await page.goto('/prettify-css#invalid-base64-!!!', { waitUntil: 'domcontentloaded' })
 
-		let input = page.getByLabel('CSS input')
+		const input = page.getByLabel('CSS input')
 		await expect.soft(input).toHaveValue('')
 
-		let output = page.getByTestId('pre-css')
+		const output = page.getByTestId('pre-css')
 		await expect.soft(output).toHaveText('')
 	})
 })

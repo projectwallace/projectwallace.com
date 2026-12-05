@@ -36,13 +36,13 @@ function build_collect_url(request: Request): string {
 	collect.searchParams.set('p', url.pathname)
 	collect.searchParams.set('ht', '1')
 
-	let referrer = request.headers.get('referer')
+	const referrer = request.headers.get('referer')
 	if (referrer) {
 		collect.searchParams.set('r', referrer)
 	}
 
-	for (let [utm, short] of Object.entries(UTM_PARAMS)) {
-		let value = url.searchParams.get(utm)
+	for (const [utm, short] of Object.entries(UTM_PARAMS)) {
+		const value = url.searchParams.get(utm)
 		if (value) {
 			collect.searchParams.set(short, value)
 		}
@@ -68,10 +68,10 @@ function is_document_request(request: Request): boolean {
 }
 
 export default async function handler(request: Request, context: EdgeContext) {
-	let response = await context.next()
+	const response = await context.next()
 
 	try {
-		let url = new URL(request.url)
+		const url = new URL(request.url)
 		if (
 			url.hostname === SITE_HOSTNAME &&
 			is_document_request(request) &&

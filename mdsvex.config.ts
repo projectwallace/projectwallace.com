@@ -1,12 +1,12 @@
 import Prism from 'prismjs'
-import 'prismjs/components/prism-markup.js'
-import 'prismjs/components/prism-clike.js'
-import 'prismjs/components/prism-javascript.js'
-import 'prismjs/components/prism-typescript.js'
-import 'prismjs/components/prism-css.js'
-import 'prismjs/components/prism-scss.js'
-import 'prismjs/components/prism-json.js'
-import 'prismjs/components/prism-bash.js'
+import 'prismjs/components/prism-markup'
+import 'prismjs/components/prism-clike'
+import 'prismjs/components/prism-javascript'
+import 'prismjs/components/prism-typescript'
+import 'prismjs/components/prism-css'
+import 'prismjs/components/prism-scss'
+import 'prismjs/components/prism-json'
+import 'prismjs/components/prism-bash'
 import 'prism-svelte' // extends markup/css/javascript, must load after them
 import { defineMDSveXConfig as defineConfig, escapeSvelte, type MdsvexOptions } from 'mdsvex'
 import autolinkHeadings from 'rehype-autolink-headings'
@@ -27,10 +27,10 @@ function escapeHtml(code: string) {
 }
 
 function highlighter(code: string, lang: string | null | undefined) {
-	let language = typeof lang === 'string' ? (LANGUAGE_ALIASES[lang] ?? lang) : undefined
-	let grammar = language ? Prism.languages[language] : undefined
-	let html = language && grammar ? Prism.highlight(code, grammar, language) : escapeHtml(code)
-	let className = `language-${language ?? 'none'}`
+	const language = typeof lang === 'string' ? (LANGUAGE_ALIASES[lang] ?? lang) : undefined
+	const grammar = language ? Prism.languages[language] : undefined
+	const html = language && grammar ? Prism.highlight(code, grammar, language) : escapeHtml(code)
+	const className = `language-${language ?? 'none'}`
 
 	return `<pre class="${className}">{@html \`<code class="${className}">${escapeSvelte(html)}</code>\`}</pre>`
 }

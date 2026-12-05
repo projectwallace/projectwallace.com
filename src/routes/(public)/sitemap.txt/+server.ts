@@ -8,7 +8,7 @@ export const prerender = true
 const NOINDEX_PAGES: Set<string> = new Set([])
 
 function get_system_pages() {
-	let files = Object.keys(import.meta.glob(['../**/+page.svelte', '../**/+error.svelte', '../**/+layout.svelte']))
+	const files = Object.keys(import.meta.glob(['../**/+page.svelte', '../**/+error.svelte', '../**/+layout.svelte']))
 
 	return files
 		.map((route) =>
@@ -30,20 +30,20 @@ function get_system_pages() {
 }
 
 export function GET() {
-	let systemPages = get_system_pages()
-	let posts = get_post_list().map((post) => post.path)
-	let docs = get_metric_list()
+	const systemPages = get_system_pages()
+	const posts = get_post_list().map((post) => post.path)
+	const docs = get_metric_list()
 		.map((p) => p.path)
 		.concat(get_recipe_list().map((p) => p.path))
 
-	let allUrls = ['/']
+	const allUrls = ['/']
 		.concat(systemPages, posts, docs)
 		.filter(Boolean)
 		.filter((path, index, array) => {
 			return array.indexOf(path) === index
 		})
 		.filter((path) => !NOINDEX_PAGES.has(path))
-	let body = allUrls.map((path) => SITE_ORIGIN + path).join(`\n`)
+	const body = allUrls.map((path) => SITE_ORIGIN + path).join(`\n`)
 
 	return new Response(body, {
 		headers: {

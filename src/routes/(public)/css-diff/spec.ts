@@ -36,9 +36,9 @@ test('Shows diff when before and after CSS are filled in', async ({ page }) => {
 	await expect.soft(page.getByTestId('empty-diff')).not.toBeVisible()
 	await expect.soft(page.getByTestId('explainer')).toBeVisible()
 
-	let lines_deleted = page.getByTestId('diff-line-deleted')
-	let lines_added = page.getByTestId('diff-line-added')
-	let lines_unchanged = page.getByTestId('diff-line-unchanged')
+	const lines_deleted = page.getByTestId('diff-line-deleted')
+	const lines_added = page.getByTestId('diff-line-added')
+	const lines_unchanged = page.getByTestId('diff-line-unchanged')
 	await expect(lines_deleted).toHaveCount(1)
 	await expect(lines_added).toHaveCount(1)
 	await expect(lines_unchanged).toHaveCount(2)
@@ -78,29 +78,29 @@ test.describe('URL hash state', () => {
 	test('no hash shows placeholder inputs', async ({ page }) => {
 		await page.goto('/css-diff', { waitUntil: 'domcontentloaded' })
 		// Page uses placeholders as default values, not empty strings
-		let before_input = page.getByLabel('CSS Before')
-		let after_input = page.getByLabel('CSS After')
+		const before_input = page.getByLabel('CSS Before')
+		const after_input = page.getByLabel('CSS After')
 		await expect.soft(before_input).not.toHaveValue('')
 		await expect.soft(after_input).not.toHaveValue('')
 	})
 
 	test('changing input updates hash', async ({ page }) => {
 		await page.goto('/css-diff', { waitUntil: 'domcontentloaded' })
-		let old_css = 'before { color: red; }'
-		let new_css = 'after { color: blue; }'
+		const old_css = 'before { color: red; }'
+		const new_css = 'after { color: blue; }'
 
 		await page.getByLabel('CSS Before').fill(old_css)
 		await page.getByLabel('CSS After').fill(new_css)
 
-		let expected_url = `/css-diff#${encodeHash({ old_css, new_css })}`
+		const expected_url = `/css-diff#${encodeHash({ old_css, new_css })}`
 		await page.waitForURL(expected_url)
 		await expect(page).toHaveURL(expected_url)
 	})
 
 	test('opening page with hash shows prefilled inputs and diff output', async ({ page }) => {
-		let old_css = 'old { color: red; }'
-		let new_css = 'new { color: blue; }'
-		let hash = encodeHash({ old_css, new_css })
+		const old_css = 'old { color: red; }'
+		const new_css = 'new { color: blue; }'
+		const hash = encodeHash({ old_css, new_css })
 		await page.goto('about:blank')
 		await page.goto(`/css-diff#${hash}`, { waitUntil: 'load' })
 
@@ -116,8 +116,8 @@ test.describe('URL hash state', () => {
 		await page.goto('/css-diff#invalid-base64-!!!', { waitUntil: 'domcontentloaded' })
 
 		// Should fall back to placeholder values
-		let before_input = page.getByLabel('CSS Before')
-		let after_input = page.getByLabel('CSS After')
+		const before_input = page.getByLabel('CSS Before')
+		const after_input = page.getByLabel('CSS After')
 		await expect.soft(before_input).not.toHaveValue('')
 		await expect.soft(after_input).not.toHaveValue('')
 

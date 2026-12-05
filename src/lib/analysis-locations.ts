@@ -12,8 +12,8 @@ export function to_css_location(location: Location): CssLocation {
 
 /** Every unique item of a count result, mapped to where it occurs in the source */
 export function with_locations(result: CountResult<CountItem>): Record<string, CssLocation[]> {
-	let items: Record<string, CssLocation[]> = {}
-	for (let [item, { locations }] of result.unique) {
+	const items: Record<string, CssLocation[]> = {}
+	for (const [item, { locations }] of result.unique) {
 		items[item] = locations?.map((location) => to_css_location(location)) ?? []
 	}
 	return items
