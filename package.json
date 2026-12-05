@@ -44,12 +44,10 @@
 		"github-slugger": "^2.0.0",
 		"lightningcss": "1.32.0",
 		"linkedom": "^0.18.14",
-		"mdsvex": "^0.12.8",
+		"mdsvex": "^1.0.1",
 		"paneforge": "^1.0.2",
 		"prism-svelte": "^0.5.0",
 		"prismjs": "^1.30.0",
-		"rehype-autolink-headings": "^7.1.0",
-		"rehype-slug": "^6.0.0",
 		"runed": "catalog:",
 		"stylelint": "~18.1.0",
 		"stylelint-config-standard": "~41.1.0",
@@ -59,6 +57,7 @@
 		"web-features": "^3.44.0"
 	},
 	"devDependencies": {
+		"@mdsvex/plugin-anchors": "^0.1.1",
 		"@playwright/test": "^1.64.1",
 		"@projectwallace/preset-oxlint": "^0.0.13",
 		"@sveltejs/adapter-netlify": "^7.0.1",
