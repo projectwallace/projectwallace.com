@@ -3,6 +3,7 @@
 	import Hunk from './CssDiffHunk.svelte'
 	import DiffStat from './DiffStat.svelte'
 	import { diff_css, type StructuredPatch } from '#lib/diff-css.ts'
+	import { remove_ranges } from '#lib/components/use-css-highlight.ts'
 
 	interface Props {
 		old_css?: string
@@ -16,6 +17,38 @@
 			return diff_css(old_css, new_css)
 		}
 	})
+
+	// The hunks add their ranges to CSS.highlights, which is a global registry. This diff owns
+	// every range its hunks added, so it can drop them in one go (Highlight.clear()) instead of
+	// the hunks deleting thousands of ranges one by one, which is very slow in Firefox.
+	const own_ranges = new Map<string, Set<StaticRange>>()
+
+	function register_range(token_type: string, range: StaticRange) {
+		let highlight = window.CSS.highlights.get(token_type)
+		if (!highlight) {
+			highlight = new Highlight()
+			window.CSS.highlights.set(token_type, highlight)
+		}
+		highlight.add(range)
+
+		let own = own_ranges.get(token_type)
+		if (!own) {
+			own = new Set()
+			own_ranges.set(token_type, own)
+		}
+		own.add(range)
+	}
+
+	// Runs before the DOM updates, so the previous diff's ranges are gone before the new hunks
+	// register theirs. Also runs on unmount.
+	$effect.pre(() => {
+		void patch
+		return () => {
+			for (const [token_type, own] of own_ranges) {
+				remove_ranges(window.CSS.highlights.get(token_type), own)
+			}
+		}
+	})
 </script>
 
 {#if patch !== undefined}
@@ -27,8 +60,9 @@
 		<DiffStat additions={patch.lines_added} deletions={patch.lines_removed} />
 
 		<div class="wrapper">
-			{#each patch.hunks as hunk}
-				<Hunk {hunk} />
+			<!-- Keyed so a new patch re-creates the hunks (and their ranges) instead of updating rows in place -->
+			{#each patch.hunks as hunk (hunk)}
+				<Hunk {hunk} {register_range} />
 			{/each}
 		</div>
 	{/if}
