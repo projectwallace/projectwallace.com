@@ -7,8 +7,10 @@ This bot fetches and analyzes public-facing CSS from websites to generate metric
 ## User-Agent string
 
 ```txt
-Project Wallace CSS Scraper/1.1 (+https://www.projectwallace.com/docs/css-scraper)
+ProjectWallace-CSS-Scraper/1.2
 ```
+
+The string contains no spaces, so you can block it by matching the single token `ProjectWallace-CSS-Scraper` in your firewall or WAF rules.
 
 ## Behavior
 
@@ -30,13 +32,17 @@ Project Wallace CSS Scraper/1.1 (+https://www.projectwallace.com/docs/css-scrape
 
 Opting out is currently not possible.
 
-If you really need to prevent this bot to access your site you can password protect it our put a firewall in place. If the crawling is causing issues feel free to reach out so we can implement measures to prevent it.
+If you really need to prevent this bot to access your site you can password protect it or put a firewall in place that blocks the `ProjectWallace-CSS-Scraper` user agent. If the crawling is causing issues feel free to reach out so we can implement measures to prevent it.
 
 ## Contact
 
 bart \[at) projectwallace (dot\] com
 
 ## Changelog
+
+### 1.2 (06-12-2026)
+
+- Rename to `ProjectWallace-CSS-Scraper/1.2`: no spaces and no URL, so it can be matched as a single token when blocking
 
 ### 1.1 (13-07-2025)
 
