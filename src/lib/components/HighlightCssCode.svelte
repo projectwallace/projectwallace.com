@@ -2,7 +2,7 @@
 	import { onMount, onDestroy } from 'svelte'
 	import { browser } from '$app/env'
 	import type { CssLocation } from '#lib/css-location.ts'
-	import { highlight_css } from './use-css-highlight.ts'
+	import { highlight_css, remove_ranges } from './use-css-highlight.ts'
 
 	interface Props {
 		css?: string
@@ -44,12 +44,8 @@
 
 	onDestroy(function () {
 		if (supports_highlights) {
-			for (const range of own_lines_ranges) {
-				lines?.delete(range)
-			}
-			for (const range of own_selected_ranges) {
-				selected_line?.delete(range)
-			}
+			remove_ranges(lines, own_lines_ranges)
+			remove_ranges(selected_line, own_selected_ranges)
 		}
 	})
 
@@ -78,10 +74,7 @@
 		if (code_node?.firstChild && supports_highlights && lines !== undefined) {
 			let node = code_node.firstChild
 
-			for (const range of own_lines_ranges) {
-				lines.delete(range)
-			}
-			own_lines_ranges.clear()
+			remove_ranges(lines, own_lines_ranges)
 
 			if (css.length > 0) {
 				// Subtract the selected_location span so its Highlight background doesn't mix with ours.
@@ -121,10 +114,7 @@
 		if (code_node?.firstChild && supports_highlights && selected_line !== undefined) {
 			let node = code_node.firstChild
 
-			for (const range of own_selected_ranges) {
-				selected_line.delete(range)
-			}
-			own_selected_ranges.clear()
+			remove_ranges(selected_line, own_selected_ranges)
 
 			if (css.length > 0 && selected_location !== undefined) {
 				let range = new StaticRange({

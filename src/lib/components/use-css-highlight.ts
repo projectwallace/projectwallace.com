@@ -15,6 +15,26 @@ const token_types = ['AtruleName', 'SelectorList', 'Property', 'Comment', 'Impor
 
 export type NodeType = 'selector' | 'declaration' | 'selectorList' | 'atrule' | 'value' | 'rule'
 
+/**
+ * Remove the ranges in `own` from `highlight`, then empty `own`.
+ *
+ * Highlight.delete() is slow in Firefox for large highlights (one lookup + array shift per call,
+ * so O(n²) for n ranges). When we own every range in the highlight, a single clear() is linear.
+ * `size === own.size` can only hold if no other instance has ranges in this shared highlight.
+ */
+export function remove_ranges(highlight: Highlight | undefined, own: Set<StaticRange>) {
+	if (highlight) {
+		if (highlight.size === own.size) {
+			highlight.clear()
+		} else {
+			for (const range of own) {
+				highlight.delete(range)
+			}
+		}
+	}
+	own.clear()
+}
+
 export function highlight_css(
 	node: HTMLElement,
 	{ css, node_type, enabled = true }: { css: string; node_type?: NodeType; enabled?: boolean }
@@ -127,12 +147,8 @@ export function highlight_css(
 
 	function cleanup() {
 		for (const [token_type, own_ranges] of ranges) {
-			const items = highlights.get(token_type)
-			for (const range of own_ranges) {
-				// Remove the range from the Highlight to prevent memory leaks
-				items?.delete(range)
-			}
-			own_ranges.clear()
+			// Remove the ranges from the Highlight to prevent memory leaks
+			remove_ranges(highlights.get(token_type), own_ranges)
 		}
 	}
 
