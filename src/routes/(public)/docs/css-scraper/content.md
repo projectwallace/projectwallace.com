@@ -7,10 +7,10 @@ This bot fetches and analyzes public-facing CSS from websites to generate metric
 ## User-Agent string
 
 ```txt
-ProjectWallace-CSS-Scraper/1.2
+ProjectWallace-CSS-Scraper/1.2 (+https://www.projectwallace.com/docs/css-scraper)
 ```
 
-The string contains no spaces, so you can block it by matching the single token `ProjectWallace-CSS-Scraper` in your firewall or WAF rules.
+The product token is the single word `ProjectWallace-CSS-Scraper`. Use it in your firewall or WAF rules to block this bot.
 
 ## Behavior
 
@@ -42,7 +42,7 @@ bart \[at) projectwallace (dot\] com
 
 ### 1.2 (06-12-2026)
 
-- Rename to `ProjectWallace-CSS-Scraper/1.2`: no spaces and no URL, so it can be matched as a single token when blocking
+- Rename to `ProjectWallace-CSS-Scraper/1.2 (+https://www.projectwallace.com/docs/css-scraper)`: the product name is now a single token so it can be matched when blocking
 
 ### 1.1 (13-07-2025)
 
