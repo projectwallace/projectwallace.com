@@ -32,7 +32,7 @@ const config = {
 				directives: {
 					'script-src': [
 						// sha256 of the inline theme script in src/app.html; byte-exact, so update it when that script changes
-						"'sha256-0cCP4ycjrzykaalcN9qzb/Kgycnjsod0VZc3H6VVAiA='",
+						"'sha256-k63eBbwJn/tMVK+f9LYykMdLiiGAg9SImEADRfPkjwE='",
 						'counterscale.bartveneman.workers.dev',
 						'self'
 					],

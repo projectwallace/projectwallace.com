@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
 		<!-- The CSP in vite.config.js allows this script by hash: update that hash whenever the script below changes -->
 		<!-- oxfmt-ignore -->
 		<script>
-			// Apply the saved theme before first paint, defaulting to dark when there is none.
-			// Without JS this never runs, so the data-theme="system" on <html> applies.
+			// Apply the saved theme before first paint. Without a saved theme, <html data-theme> stays dark.
 			;(function () {
 				try {
 					var themes = ['light', 'dark', 'system', 'naked']
@@ -15,7 +14,9 @@
 					var saved_theme = cookie && cookie[1]
 					var is_valid = themes.indexOf(saved_theme) !== -1
 
-					document.documentElement.dataset.theme = is_valid ? saved_theme : 'dark'
+					if (is_valid) {
+						document.documentElement.dataset.theme = saved_theme
+					}
 				} catch (e) {}
 			})()
 		</script>
