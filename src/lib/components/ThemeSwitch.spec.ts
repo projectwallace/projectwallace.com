@@ -58,13 +58,13 @@ test.describe('switching to a specific theme', () => {
 		await page.getByRole('button', { name: 'Choose website theme' }).click()
 		const [response] = await Promise.all([
 			page.waitForResponse('/api/theme'),
-			page.getByRole('radio', { name: 'Dark' }).click()
+			page.getByRole('radio', { name: 'Light' }).click()
 		])
 		expect(response.ok()).toBe(true)
 	})
 
-	test('sets the theme to dark', async ({ page }) => {
-		await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+	test('sets the theme to light', async ({ page }) => {
+		await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 	})
 
 	test('stores the theme in a cookie', async ({ page, context }) => {
@@ -73,6 +73,6 @@ test.describe('switching to a specific theme', () => {
 		// Check that the cookie is set
 		const cookies = await context.cookies()
 		const theme_cookie = cookies.find((cookie) => cookie.name === 'theme')
-		expect(theme_cookie?.value).toBe('dark')
+		expect(theme_cookie?.value).toBe('light')
 	})
 })
