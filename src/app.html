@@ -9,9 +9,8 @@
 				try {
 					var m = document.cookie.match(/(?:^|;\s*)theme=([^;]+)/),
 						t = m && m[1]
-					t === 'light' || t === 'dark' || t === 'system' || t === 'naked'
-						? (document.documentElement.dataset.theme = t)
-						: 0
+					document.documentElement.dataset.theme =
+						t === 'light' || t === 'dark' || t === 'system' || t === 'naked' ? t : 'dark'
 				} catch (e) {}
 			})()
 		</script>

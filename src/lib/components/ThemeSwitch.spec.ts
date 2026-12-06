@@ -7,8 +7,8 @@ type ExpectedScheme = Capitalize<Theme>
 type Item = [ExpectedScheme, PreferedColorScheme?, StoredTheme?]
 
 const matrix: Item[] = [
-	['System', 'dark', undefined],
-	['System', 'light', undefined],
+	['Dark', 'dark', undefined],
+	['Dark', 'light', undefined],
 	['Dark', 'dark', 'dark'],
 	['Dark', 'light', 'dark'],
 	['Light', 'dark', 'light'],
