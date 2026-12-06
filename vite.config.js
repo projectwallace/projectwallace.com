@@ -31,7 +31,8 @@ const config = {
 			csp: {
 				directives: {
 					'script-src': [
-						"'sha256-szIw4XmtuyhpgMdFVs5O/R2m7k/FGTZj2yRT8ddh/aI='",
+						// sha256 of the inline theme script in src/app.html; byte-exact, so update it when that script changes
+						"'sha256-k63eBbwJn/tMVK+f9LYykMdLiiGAg9SImEADRfPkjwE='",
 						'counterscale.bartveneman.workers.dev',
 						'self'
 					],
