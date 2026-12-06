@@ -5,12 +5,16 @@
 		<meta name="viewport" content="width=device-width,initial-scale=1.0" />
 		<!-- oxfmt-ignore -->
 		<script>
-			!(function () {
+			// Apply the saved theme before first paint, defaulting to dark when there is none.
+			// Without JS this never runs, so the data-theme="system" on <html> applies.
+			;(function () {
 				try {
-					var m = document.cookie.match(/(?:^|;\s*)theme=([^;]+)/),
-						t = m && m[1]
-					document.documentElement.dataset.theme =
-						t === 'light' || t === 'dark' || t === 'system' || t === 'naked' ? t : 'dark'
+					var themes = ['light', 'dark', 'system', 'naked']
+					var cookie = document.cookie.match(/(?:^|;\s*)theme=([^;]+)/)
+					var saved_theme = cookie && cookie[1]
+					var is_valid = themes.indexOf(saved_theme) !== -1
+
+					document.documentElement.dataset.theme = is_valid ? saved_theme : 'dark'
 				} catch (e) {}
 			})()
 		</script>
