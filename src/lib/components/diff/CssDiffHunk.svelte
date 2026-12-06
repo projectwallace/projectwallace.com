@@ -2,17 +2,6 @@
 	import { browser } from '$app/env'
 
 	export const supports_highlights = browser && 'highlights' in window.CSS
-
-	export const token_types = ['AtruleName', 'Selector', 'Property', 'Value']
-
-	if (supports_highlights) {
-		for (let type of token_types) {
-			window.CSS.highlights.set(type, new Highlight())
-		}
-	}
-
-	// TODO: cleanup CSS.highlights on unmount
-	// Keep track of instance count and when it reaches 0, cleanup by clearing Highlights
 </script>
 
 <script lang="ts">
@@ -20,9 +9,12 @@
 
 	interface Props {
 		hunk: Hunk
+		// Adds the range to the shared Highlight and hands ownership to the parent, which removes
+		// them all in one go when the diff changes or unmounts
+		register_range: (token_type: string, range: StaticRange) => void
 	}
 
-	let { hunk }: Props = $props()
+	let { hunk, register_range }: Props = $props()
 
 	function highlight_line(node: HTMLElement, { value }: { value: string }) {
 		if (value.length === 0) {
@@ -38,45 +30,46 @@
 		let text_node = node.firstChild!
 		let end_char_pos = value.length - 1
 		let end_char = value.charCodeAt(end_char_pos)
-		let highlights = window.CSS.highlights
-
-		function create_range(start: number, end: number) {
-			return new StaticRange({
-				startContainer: text_node,
-				startOffset: start,
-				endContainer: text_node,
-				endOffset: end
-			})
+		function add_range(token_type: string, start: number, end: number) {
+			register_range(
+				token_type,
+				new StaticRange({
+					startContainer: text_node,
+					startOffset: start,
+					endContainer: text_node,
+					endOffset: end
+				})
+			)
 		}
 
 		if (end_char === 123 /* { */) {
 			let start_char = value.charCodeAt(0)
 			if (start_char === 64 /* @ */) {
 				// AtruleName + optional AtrulePrelude + {
-				highlights.get('AtruleName')?.add(create_range(0, value.indexOf(' ')))
+				add_range('AtruleName', 0, value.indexOf(' '))
 			} else {
 				// selector + {
-				highlights.get('Selector')?.add(create_range(0, end_char_pos))
+				add_range('Selector', 0, end_char_pos)
 			}
 		} else if (end_char === 44 /* , */) {
 			// selector + ,
-			highlights.get('Selector')?.add(create_range(0, end_char_pos))
+			add_range('Selector', 0, end_char_pos)
 		} else if (end_char === 59 /* ; */) {
 			// property + : + value + ;
 			let colon_index = value.indexOf(':')
 			if (colon_index !== -1) {
-				highlights.get('Property')?.add(create_range(0, colon_index))
-				highlights.get('Value')?.add(create_range(colon_index + 1, end_char_pos))
+				add_range('Property', 0, colon_index)
+				add_range('Value', colon_index + 1, end_char_pos)
 			}
 		} else if (end_char === 125 /* } */ && value.charCodeAt(end_char_pos - 1) === 123 /* { */) {
 			// Empty block === Selector/AtRulePrelude + {}
 			let start_char = value.charCodeAt(0)
 			if (start_char === 64 /* @ */) {
 				// AtruleName + optional AtrulePrelude + {}
-				highlights.get('AtruleName')?.add(create_range(0, value.indexOf(' ')))
+				add_range('AtruleName', 0, value.indexOf(' '))
 			} else {
 				// selector + {}
-				highlights.get('Selector')?.add(create_range(0, end_char_pos))
+				add_range('Selector', 0, end_char_pos)
 			}
 		}
 	}
