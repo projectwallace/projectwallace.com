@@ -34,13 +34,26 @@
 </script>
 
 <Seo
-	title="Online CSS Analyzer"
-	description="Analyze your website's CSS in this fast, detailed analyzer. Enter a URL or paste in your raw CSS and get near-instant analysis."
+	title="CSS Stats: Free Online CSS Analyzer"
+	description="Get CSS stats for any website. Enter a URL or paste your CSS to see statistics on file size, selectors, specificity, colors, fonts and units in seconds."
 	image={Image}
 />
 
+<svelte:head>
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: 'Project Wallace CSS Analyzer',
+		alternateName: ['CSS Stats', 'CSS Statistics'],
+		url: 'https://www.projectwallace.com/analyze-css',
+		applicationCategory: 'DeveloperApplication',
+		operatingSystem: 'Any',
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+	})}</script>`}
+</svelte:head>
+
 <Hero>
-	<Form {on_success} {on_error} title="Analyze CSS" />
+	<Form {on_success} {on_error} title="CSS Stats & Analyzer" />
 </Hero>
 
 {#if status === 'done' && css_state.origins.length > 0}
@@ -76,7 +89,7 @@
 	<Container size="md">
 		<Markdown>
 			<p>
-				This analyzer will show you everything you want to know about your code and a whole lot more. Think Source Lines
+				This CSS stats analyzer will show you everything you want to know about your code and a whole lot more. Think Source Lines
 				of Code, selector complexity and specificity or which CSS units are used the most. Anyone who audits CSS can't
 				do without these metrics. Here are some of the questions this analyzer will answer:
 			</p>
