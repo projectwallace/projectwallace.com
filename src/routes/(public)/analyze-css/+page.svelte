@@ -13,6 +13,17 @@
 	// @ts-expect-error No type definitions for importing images
 	import Image from './og-image.png?w=1200'
 
+	const json_ld = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: 'Project Wallace CSS Analyzer',
+		alternateName: ['CSS Stats', 'CSS Statistics'],
+		url: 'https://www.projectwallace.com/analyze-css',
+		applicationCategory: 'DeveloperApplication',
+		operatingSystem: 'Any',
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+	})
+
 	let css_state = get_css_state()
 	let status: 'idle' | 'done' | 'error' = $state(css_state.origins.length > 0 ? 'done' : 'idle')
 	let error: Error | undefined = $state(undefined)
@@ -40,16 +51,7 @@
 />
 
 <svelte:head>
-	{@html `<script type="application/ld+json">${JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'WebApplication',
-		name: 'Project Wallace CSS Analyzer',
-		alternateName: ['CSS Stats', 'CSS Statistics'],
-		url: 'https://www.projectwallace.com/analyze-css',
-		applicationCategory: 'DeveloperApplication',
-		operatingSystem: 'Any',
-		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-	})}</script>`}
+	{@html `<${'script'} type="application/ld+json">${json_ld}</${'script'}>`}
 </svelte:head>
 
 <Hero>
