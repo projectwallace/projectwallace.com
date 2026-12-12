@@ -89,9 +89,9 @@
 	<Container size="md">
 		<Markdown>
 			<p>
-				This CSS stats analyzer will show you everything you want to know about your code and a whole lot more. Think Source Lines
-				of Code, selector complexity and specificity or which CSS units are used the most. Anyone who audits CSS can't
-				do without these metrics. Here are some of the questions this analyzer will answer:
+				This CSS stats analyzer will show you everything you want to know about your code and a whole lot more. Think
+				Source Lines of Code, selector complexity and specificity or which CSS units are used the most. Anyone who
+				audits CSS can't do without these metrics. Here are some of the questions this analyzer will answer:
 			</p>
 			<ul>
 				<li>How many Source Lines of Code is my CSS?</li>
