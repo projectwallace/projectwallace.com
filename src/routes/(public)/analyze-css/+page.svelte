@@ -6,6 +6,7 @@
 	import Markdown from '#lib/components/Markdown.svelte'
 	import Form from '#lib/components/css-form/Form.svelte'
 	import Heading from '#lib/components/Heading.svelte'
+	import Empty from '#lib/components/Empty.svelte'
 	import Button from '#lib/components/Button.svelte'
 	import Seo from '#lib/components/Seo.svelte'
 	import Hero from '#lib/components/Hero.svelte'
@@ -45,10 +46,7 @@
 
 {#if status === 'done' && css_state.origins.length === 0}
 	<Container>
-		<div class="error" data-testid="no-css-found">
-			<Heading element="h2" size={4}>No CSS found</Heading>
-			<p>We could not find any CSS to analyze on this website. Try pasting in your CSS instead.</p>
-		</div>
+		<Empty data-testid="no-css-found">No CSS found. Try pasting in your CSS instead.</Empty>
 	</Container>
 {:else if status === 'done'}
 	<svelte:boundary onerror={on_render_error}>

@@ -12,6 +12,6 @@ test('shows a message when no CSS was found for a URL', async ({ page }) => {
 	await page.getByRole('button', { name: 'Analyze URL' }).click()
 
 	await expect(page.getByTestId('no-css-found')).toBeVisible()
-	await expect(page.getByRole('heading', { name: 'No CSS found' })).toBeVisible()
+	await expect(page.getByTestId('no-css-found')).toContainText('No CSS found')
 	await expect(page.getByText('Looking for design tokens?')).toBeHidden()
 })
