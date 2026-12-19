@@ -19,7 +19,7 @@
 </script>
 
 <Seo
-	title="CSS Stats & Analytics"
+	title="CSS Analytics"
 	description="The best CSS stats analyzer on the web. Check your CSS statistics, complexity, specificity, performance, design tokens and much more."
 	image={Image}
 />

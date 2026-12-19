@@ -45,8 +45,8 @@
 </script>
 
 <Seo
-	title="CSS Stats: Free Online CSS Analyzer"
-	description="Get CSS stats for any website. Enter a URL or paste your CSS to see statistics on file size, selectors, specificity, colors, fonts and units in seconds."
+	title="Online CSS Analyzer & Stats"
+	description="Get CSS stats for any website. Enter a URL or paste your CSS to see statistics on file size, selectors, specificity, colors, fonts and units instantly."
 	image={Image}
 />
 
@@ -55,7 +55,7 @@
 </svelte:head>
 
 <Hero>
-	<Form {on_success} {on_error} title="CSS Stats & Analyzer" />
+	<Form {on_success} {on_error} title="Analyze CSS" />
 </Hero>
 
 {#if status === 'done' && css_state.origins.length > 0}
