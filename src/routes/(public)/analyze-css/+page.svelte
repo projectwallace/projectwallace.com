@@ -43,7 +43,14 @@
 	<Form {on_success} {on_error} title="Analyze CSS" />
 </Hero>
 
-{#if status === 'done' && css_state.origins.length > 0}
+{#if status === 'done' && css_state.origins.length === 0}
+	<Container>
+		<div class="error" data-testid="no-css-found">
+			<Heading element="h2" size={4}>No CSS found</Heading>
+			<p>We could not find any CSS to analyze on this website. Try pasting in your CSS instead.</p>
+		</div>
+	</Container>
+{:else if status === 'done'}
 	<svelte:boundary onerror={on_render_error}>
 		<Analysis analyze={analyze_css} origins={css_state.origins} prettify_css_before_analyze={css_state.should_prettify}>
 			{#snippet children({ analysis })}
