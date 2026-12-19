@@ -14,6 +14,17 @@
 	// @ts-expect-error No type definitions for importing images
 	import Image from './og-image.png?w=1200'
 
+	const json_ld = JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'WebApplication',
+		name: 'Project Wallace CSS Analyzer',
+		alternateName: ['CSS Stats', 'CSS Statistics'],
+		url: 'https://www.projectwallace.com/analyze-css',
+		applicationCategory: 'DeveloperApplication',
+		operatingSystem: 'Any',
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+	})
+
 	let css_state = get_css_state()
 	let status: 'idle' | 'done' | 'error' = $state(css_state.origins.length > 0 ? 'done' : 'idle')
 	let error: Error | undefined = $state(undefined)
@@ -35,10 +46,14 @@
 </script>
 
 <Seo
-	title="Online CSS Analyzer"
-	description="Analyze your website's CSS in this fast, detailed analyzer. Enter a URL or paste in your raw CSS and get near-instant analysis."
+	title="Online CSS Analyzer & Stats"
+	description="Get CSS stats for any website. Enter a URL or paste your CSS to see statistics on file size, selectors, specificity, colors, fonts and units instantly."
 	image={Image}
 />
+
+<svelte:head>
+	{@html `<${'script'} type="application/ld+json">${json_ld}</${'script'}>`}
+</svelte:head>
 
 <Hero>
 	<Form {on_success} {on_error} title="Analyze CSS" />
@@ -81,9 +96,9 @@
 	<Container size="md">
 		<Markdown>
 			<p>
-				This analyzer will show you everything you want to know about your code and a whole lot more. Think Source Lines
-				of Code, selector complexity and specificity or which CSS units are used the most. Anyone who audits CSS can't
-				do without these metrics. Here are some of the questions this analyzer will answer:
+				This CSS stats analyzer will show you everything you want to know about your code and a whole lot more. Think
+				Source Lines of Code, selector complexity and specificity or which CSS units are used the most. Anyone who
+				audits CSS can't do without these metrics. Here are some of the questions this analyzer will answer:
 			</p>
 			<ul>
 				<li>How many Source Lines of Code is my CSS?</li>

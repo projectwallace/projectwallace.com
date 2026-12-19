@@ -20,7 +20,7 @@
 
 <Seo
 	title="CSS Analytics"
-	description="The best CSS Analyzer on the web. Check your CSS complexity, specificity, performance, design tokens and much more."
+	description="The best CSS stats analyzer on the web. Check your CSS statistics, complexity, specificity, performance, design tokens and much more."
 	image={Image}
 />
 
