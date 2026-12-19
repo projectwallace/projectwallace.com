@@ -46,7 +46,7 @@
 
 {#if status === 'done' && css_state.origins.length === 0}
 	<Container>
-		<Empty data-testid="no-css-found">No CSS found. Try pasting in your CSS instead.</Empty>
+		<Empty data-testid="no-css-found">It seems that this source contains no CSS.</Empty>
 	</Container>
 {:else if status === 'done'}
 	<svelte:boundary onerror={on_render_error}>
