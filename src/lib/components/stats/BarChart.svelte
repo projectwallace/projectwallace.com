@@ -92,7 +92,7 @@
 			<tr
 				use:item={{ value }}
 				class:clickable={enable_keyboard_navigation}
-				aria-selected={css_state?.is_selected(context, value)}
+				aria-selected={enable_keyboard_navigation ? css_state?.is_selected(context, value) : undefined}
 			>
 				<td class:warning={warnings.includes(value)}>
 					<!-- Technically this should contain a <code> with the specimen, but the amount of DOM nodes is too damn high -->

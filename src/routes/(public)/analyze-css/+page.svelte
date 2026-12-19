@@ -6,6 +6,7 @@
 	import Markdown from '#lib/components/Markdown.svelte'
 	import Form from '#lib/components/css-form/Form.svelte'
 	import Heading from '#lib/components/Heading.svelte'
+	import Empty from '#lib/components/Empty.svelte'
 	import Button from '#lib/components/Button.svelte'
 	import Seo from '#lib/components/Seo.svelte'
 	import Hero from '#lib/components/Hero.svelte'
@@ -58,7 +59,11 @@
 	<Form {on_success} {on_error} title="Analyze CSS" />
 </Hero>
 
-{#if status === 'done' && css_state.origins.length > 0}
+{#if status === 'done' && css_state.origins.length === 0}
+	<Container>
+		<Empty data-testid="no-css-found">It seems that this source contains no CSS.</Empty>
+	</Container>
+{:else if status === 'done'}
 	<svelte:boundary onerror={on_render_error}>
 		<Analysis analyze={analyze_css} origins={css_state.origins} prettify_css_before_analyze={css_state.should_prettify}>
 			{#snippet children({ analysis })}
