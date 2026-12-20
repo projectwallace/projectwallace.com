@@ -1,5 +1,6 @@
 <script>
 	import Container from '#lib/components/Container.svelte'
+	import CssSelectionLogo from '#lib/components/CssSelectionLogo.svelte'
 	import Heading from '#lib/components/Heading.svelte'
 	import SEO from '#lib/components/Seo.svelte'
 	import Image from './2026/og-image-the-css-selection-2026.png'
@@ -17,7 +18,23 @@
 		<p class="sub-title">The state of real-world CSS usage</p>
 	</header>
 
-	<ol>
+	<ol role="list">
+		<li>
+			<article class="css-selection-card">
+				<h2 class="card-title | sr-only">The CSS Selection 2027</h2>
+				<a class="card-link" href="/the-css-selection/2027">
+					<CssSelectionLogo byline={false} />
+				</a>
+				<ul class="card-stats">
+					<li>100+ metrics</li>
+					<li>100,000 websites</li>
+					<li class="break"></li>
+					<li><u>??%</u> use <code class="code">anchor</code></li>
+					<li><u>??%</u> use <code class="code">web components</code></li>
+					<li><u>??%</u> use <code class="code">view transitions</code></li>
+				</ul>
+			</article>
+		</li>
 		<li>
 			<article class="css-selection-card">
 				<h2 class="card-title">
@@ -45,6 +62,11 @@
 	.sub-title {
 		font-size: var(--size-2xl);
 		color: var(--fg-300);
+	}
+
+	[role='list'] {
+		display: grid;
+		row-gap: var(--space-8);
 	}
 
 	.css-selection-card {
@@ -106,6 +128,7 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
 
 	.card-stats {
