@@ -14,7 +14,7 @@
 
 	let { result = Object.create(null) }: Props = $props()
 
-	let { rules, selectors, specificity, declarations, atrules, properties } = $derived(result)
+	let { rules, selectors, specificity, declarations, importants, atrules, properties } = $derived(result)
 </script>
 
 <div class="group">
@@ -22,7 +22,7 @@
 	<Rulesets {rules} {atrules} {selectors} {declarations} />
 	<Selectors {selectors} {specificity} />
 	<AtRules {atrules} />
-	<Declarations {declarations} />
+	<Declarations {declarations} {importants} />
 	<Properties {properties} />
 	<Values {result} />
 </div>
