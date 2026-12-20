@@ -1,3 +1,4 @@
+/* stylelint-disable projectwallace/min-selector-uniqueness-ratio -- we repeat `html` a lot */
 @layer config, base, components, theme, utilities;
 
 @layer config {

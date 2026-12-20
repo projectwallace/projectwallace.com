@@ -276,7 +276,7 @@
 				</Panel>
 			</div>
 
-			<div class="report-grid__section--full">
+			<div class="report-grid-section-full">
 				<Panel>
 					<PanelHeader>
 						<Heading element="h2" size={3}>Feature usage</Heading>
@@ -362,7 +362,7 @@
 				</DevTools>
 			</div>
 
-			<div class="report-grid__section--full">
+			<div class="report-grid-section-full">
 				<p class="web-features-version">
 					Analyzed with
 					<a href={web_features_version.homepage} target="_blank" rel="external">web-features</a>
@@ -396,7 +396,7 @@
 		}
 	}
 
-	.report-grid__section--full {
+	.report-grid-section-full {
 		grid-column: 1 / -1;
 	}
 

@@ -109,7 +109,6 @@
 />
 
 <style>
-	/* stylelint-disable projectwallace/max-average-selector-complexity -- highlight pseudo-elements inflate complexity */
 	:global(::highlight(lint_lines), ::highlight(lint_selected_line)) {
 		text-decoration-color: var(--red-300);
 		text-decoration-style: wavy;

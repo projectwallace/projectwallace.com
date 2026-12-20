@@ -14,13 +14,13 @@ minimumReleaseAgeExclude:
 trustPolicy: no-downgrade
 
 catalog:
-  '@projectwallace/css-analyzer': ^10.1.0
+  '@projectwallace/css-analyzer': ^10.2.0
   '@projectwallace/css-parser': ^0.20.1
-  '@projectwallace/format-css': ^3.2.2
+  '@projectwallace/format-css': ^3.2.4
   '@projectwallace/stylelint-plugin': ^1.1.1
   '@projectwallace/color-sorter': ^9.0.0
   runed: ^0.38.0
-  vite: 8.3.5
+  vite: 8.3.7
 
 overrides:
   # Pinned versions to make sure we always only bundle 1 version of each
