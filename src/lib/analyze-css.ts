@@ -23,7 +23,8 @@ import {
 	value_browserhacks,
 	value_complexity,
 	value_prefixes,
-	z_indexes
+	z_indexes,
+	importants
 } from '@projectwallace/css-analyzer/collectors'
 
 export class CssAnalysisError extends Error {}
@@ -36,6 +37,7 @@ function create_collectors() {
 		selectors: selectors({ locations: true, sequence: true }),
 		specificity: specificity({ locations: true }),
 		declarations: declarations({ locations: true, sequence: true }),
+		importants: importants({ locations: true }),
 		properties: properties({ locations: true }),
 		colors: colors({ locations: true, contexts: true }),
 		font_sizes: font_sizes({ locations: true }),
