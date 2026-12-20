@@ -70,6 +70,12 @@
 			}
 		}
 
+		@layer lime {
+			html {
+				--lime-300: hsl(95.6deg 70.7% 62.5%);
+			}
+		}
+
 		@layer red {
 			html {
 				--red-100: hsl(4deg 36% 85%);
@@ -111,6 +117,14 @@
 				--gray-850: hsl(203.3deg 36% 6%);
 				--gray-900: hsl(195deg 44% 4.7%);
 				--black: hsl(0deg 0% 0%);
+			}
+		}
+
+		@layer gradients {
+			html {
+			--gradient:
+				radial-gradient(circle at top right, rgb(from var(--accent-400) r g b / 0.07) 0%, transparent 90%),
+				radial-gradient(circle at top left, rgb(from var(--purple-300) r g b / 0.1) 0%, transparent 70%);
 			}
 		}
 	}
