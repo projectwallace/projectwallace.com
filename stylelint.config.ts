@@ -11,6 +11,8 @@ export default {
 				// Longhands instead of shorthands (border, outline, transition) mean more declarations per rule
 				'projectwallace/max-declarations-per-rule': 16,
 				'projectwallace/max-average-declarations-per-rule': 8,
+				'projectwallace/max-unique-layers': 48,
+				'projectwallace/max-unique-color-formats': 5,
 				'declaration-property-value-keyword-no-deprecated': [true, { ignoreKeywords: ['break-word'] }],
 				'no-invalid-position-declaration': null,
 				'no-descending-specificity': null,

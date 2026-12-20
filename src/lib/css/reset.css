@@ -272,7 +272,7 @@
 	*/
 
 	@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or (contain-intrinsic-size: 1px)
-		/* Safari 17+ */ {
+	/* Safari 17+ */ {
 		::placeholder {
 			color: color-mix(in oklab, currentColor 50%, transparent);
 		}
