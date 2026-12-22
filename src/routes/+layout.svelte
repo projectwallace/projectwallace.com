@@ -20,7 +20,7 @@
 		hydrated = true
 
 		// Only download the WebMCP tooling in browsers that support it
-		if ('modelContext' in navigator) {
+		if ('modelContext' in document || 'modelContext' in navigator) {
 			import('#lib/webmcp.ts').then(({ register_tools }) => register_tools())
 		}
 	})
