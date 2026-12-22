@@ -36,19 +36,30 @@ type ModelContext = {
 }
 
 /**
- * Registers all tools with the browser's WebMCP `navigator.modelContext`.
+ * Chromium moved the API from `navigator.modelContext` to `document.modelContext`.
+ * Support both so older browsers keep working.
+ */
+function get_model_context(): ModelContext | undefined {
+	return (
+		(document as Document & { modelContext?: ModelContext }).modelContext ??
+		(navigator as Navigator & { modelContext?: ModelContext }).modelContext
+	)
+}
+
+/**
+ * Registers all tools with the browser's WebMCP `modelContext`.
  * Only schemas are registered here; every tool's implementation (and the
  * libraries it needs) is lazy-loaded on first call.
  */
 export function register_tools() {
-	const model_context = (navigator as Navigator & { modelContext?: ModelContext }).modelContext
+	const model_context = get_model_context()
 	if (!model_context) {
 		return
 	}
 
 	for (const tool of tools) {
 		try {
-			model_context.registerTool({
+			const registration = model_context.registerTool({
 				name: tool.name,
 				description: tool.description,
 				inputSchema: tool.inputSchema,
@@ -64,8 +75,13 @@ export function register_tools() {
 					}
 				}
 			})
-		} catch {
-			// Already registered (e.g. client-side navigation or HMR) or unsupported: ignore
+			// Newer implementations return a promise that rejects instead of throwing
+			Promise.resolve(registration).catch((error) => {
+				console.warn(`[webmcp] Could not register ${tool.name}:`, error)
+			})
+		} catch (error) {
+			// Already registered (e.g. client-side navigation or HMR) or unsupported
+			console.warn(`[webmcp] Could not register ${tool.name}:`, error)
 		}
 	}
 }
