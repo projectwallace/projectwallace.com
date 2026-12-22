@@ -13,10 +13,12 @@ afterEach(() => {
 	vi.unstubAllGlobals()
 })
 
-function setup() {
+function setup(api_location: 'document' | 'navigator' = 'document') {
 	vi.stubGlobal('location', { hostname: 'localhost' })
 	const registered = new Map<string, Registered>()
-	vi.stubGlobal('navigator', {
+	vi.stubGlobal('document', {})
+	vi.stubGlobal('navigator', {})
+	vi.stubGlobal(api_location, {
 		modelContext: { registerTool: (tool: Registered) => registered.set(tool.name, tool) }
 	})
 	register_tools()
@@ -28,9 +30,14 @@ async function call(name: string, args: unknown) {
 	return { ...result, text: result.content[0].text }
 }
 
-test('does nothing without navigator.modelContext', () => {
+test('does nothing without modelContext', () => {
+	vi.stubGlobal('document', {})
 	vi.stubGlobal('navigator', {})
 	expect(() => register_tools()).not.toThrow()
+})
+
+test('falls back to navigator.modelContext for older browsers', () => {
+	expect(setup('navigator').size).toBe(tools.length)
 })
 
 test('registers every tool with a name, description and object schema', () => {
