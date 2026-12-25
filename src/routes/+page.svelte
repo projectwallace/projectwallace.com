@@ -226,7 +226,7 @@
 		color: var(--fg-100);
 
 		mark {
-			color: var(--accent-300);
+			color: var(--accent-400);
 			font-style: normal;
 
 			@media (forced-colors: none) {
