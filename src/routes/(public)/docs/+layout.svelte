@@ -84,6 +84,15 @@
 							aria-current={page.url.pathname.includes('css-scraper') ? 'true' : undefined}>CSS Scraper Agent</a
 						>
 					</li>
+					<li>
+						<a
+							href="/docs/brand"
+							class="section-title"
+							aria-current={page.url.pathname.includes('/docs/brand') ? 'true' : undefined}
+						>
+							Brand assets
+						</a>
+					</li>
 				</ol>
 			{/if}
 		</aside>

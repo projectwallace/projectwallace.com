@@ -126,6 +126,11 @@ export function GET() {
 				description: 'How the scraper accesses your site and finds CSS.'
 			},
 			{
+				title: 'Brand assets',
+				url: '/docs/brand',
+				description: 'Download the Project Wallace logo for web and print.'
+			},
+			{
 				title: 'The CSS Selection',
 				url: '/the-css-selection',
 				description: 'Real-world CSS usage from over 100,000 websites.'
