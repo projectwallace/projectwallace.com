@@ -77,7 +77,7 @@
 	{/each}
 
 	<p>
-		Built in the Netherlands, EU 🇳🇱 • Est. 2013 • This site is powered by <a
+		Built in the Netherlands, EU 🇳🇱 🇪🇺 • Est. 2013 • This site is powered by <a
 			href="https://www.netlify.com/"
 			rel="external">Netlify</a
 		>
