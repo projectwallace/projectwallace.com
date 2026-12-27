@@ -1,19 +1,29 @@
 type Detail = 'large' | 'small' | 'print' | 'print-8cm'
-type Color = 'brand' | 'black' | 'white'
+type Color = 'gradient' | 'teal' | 'black' | 'white'
+
+type Download = {
+	url: string
+	/** Name of the downloaded file */
+	filename: string
+	format: string
+}
 
 export type Logo = {
+	/** File name without extension */
+	name: string
 	title: string
 	detail: Detail
 	medium: 'web' | 'print'
 	size: 'small' | 'large'
 	color: Color
 	outline: 'yes' | 'no'
-	/** The background this logo is made for */
+	/** The background this logo is made for, `any` if it brings its own */
+	background: 'light' | 'dark' | 'any'
+	/** The background to preview this logo on */
 	surface: 'light' | 'dark'
+	/** URL of the SVG */
 	url: string
-	/** Name of the downloaded file */
-	filename: string
-	format: string
+	downloads: Download[]
 }
 
 const GROUPS = [
@@ -30,7 +40,13 @@ const GROUPS = [
 	{
 		id: 'mark',
 		title: 'Mark only',
-		description: 'Just the mark, for avatars, app icons and places that already mention our name.'
+		description: 'Just the mark, for app icons and places that already mention our name.'
+	},
+	{
+		id: 'round',
+		title: 'Round',
+		description:
+			'The W on a solid background, for avatars. The files are square with enough space around the W, so that they can be cropped to a circle.'
 	},
 	{
 		id: 'w',
@@ -47,15 +63,18 @@ const DETAILS: Record<Detail, string> = {
 }
 
 const DETAIL_ORDER: Detail[] = ['large', 'small', 'print', 'print-8cm']
-const COLOR_ORDER: Color[] = ['brand', 'black', 'white']
+const COLOR_ORDER: Color[] = ['gradient', 'teal', 'black', 'white']
 
 /**
- * File names describe the logo: `{group}-{style}[-print][-inverse][-8cm][-black|-white].{ext}`
+ * File names describe the logo: `{group}-{style}[-print][-inverse][-8cm][-{color}][-on-light].{ext}`
  * - `slashes` has a striped W, any other style has a solid W that stays readable at small sizes
  * - `print` has finer stripes than the web version
  * - `8cm` has fewer, thicker stripes than the regular print version, for prints of about 8 cm
- * - `inverse` and `outline` have an outlined frame instead of a filled one
- * - files without a color have the brand gradient
+ * - `outline`, and `inverse` combined with `slashes`, have an outlined frame instead of a filled one
+ * - `inverse` without `slashes` swaps the colors of the W and the frame. For `round` it always does that.
+ * - `on-light` is made for light backgrounds
+ * - `round` calls its colors `color` (teal), `dark` (white W on black) and `light` (black W on white)
+ * - files without a color are teal if they have a filled frame and a solid W, all others have the brand gradient
  */
 function get_detail(parts: string[]): Detail {
 	if (parts.includes('print')) {
@@ -64,31 +83,67 @@ function get_detail(parts: string[]): Detail {
 	return parts.includes('slashes') ? 'large' : 'small'
 }
 
-function parse_logo(path: string, url: string) {
-	const filename = path.slice(path.lastIndexOf('/') + 1)
-	const [name = '', format = ''] = filename.split('.')
+function get_color(parts: string[]): Color {
+	if (parts.includes('black')) {
+		return 'black'
+	}
+	if (parts.includes('white')) {
+		return 'white'
+	}
+	if (parts.includes('teal') || parts.includes('color')) {
+		return 'teal'
+	}
+	const has_gradient = ['gradient', 'slashes', 'outline', 'solid'].some((part) => parts.includes(part))
+	return has_gradient ? 'gradient' : 'teal'
+}
+
+function parse_logo(name: string, url: string, downloads: Download[]) {
 	const [group, ...parts] = name.split('-')
+	const is_round = group === 'round'
+	const is_inverse = parts.includes('inverse')
+	const on_light = name.endsWith('-on-light')
 
 	const detail = get_detail(parts)
-	const color: Color = parts.includes('black') ? 'black' : parts.includes('white') ? 'white' : 'brand'
-	const outline = parts.includes('inverse') || parts.includes('outline')
+	const outline = parts.includes('outline') || (!is_round && is_inverse && parts.includes('slashes'))
+	let color = get_color(parts)
+	let surface: Logo['surface'] = color === 'black' || on_light ? 'light' : 'dark'
 
+	if (is_round) {
+		const has_dark_fill = is_inverse || parts.includes('dark')
+		// Preview on the opposite background, otherwise the edge of the circle is invisible
+		surface = has_dark_fill ? 'light' : 'dark'
+		if (parts.includes('dark')) {
+			color = 'white'
+		}
+		if (parts.includes('light')) {
+			color = 'black'
+		}
+	}
+
+	const variant = outline ? 'outline' : is_inverse ? 'inverse' : ''
 	const logo: Logo = {
-		title: [DETAILS[detail], outline ? 'outline' : '', color].filter(Boolean).join(', '),
+		name,
+		title: [DETAILS[detail], variant, color, on_light ? 'on light' : ''].filter(Boolean).join(', '),
 		detail,
 		medium: detail === 'print' || detail === 'print-8cm' ? 'print' : 'web',
 		size: detail === 'small' || detail === 'print-8cm' ? 'small' : 'large',
 		color,
 		outline: outline ? 'yes' : 'no',
-		surface: color === 'black' ? 'light' : 'dark',
+		background: is_round ? 'any' : surface,
+		surface,
 		url,
-		filename: `project-wallace-${filename}`,
-		format: format.toUpperCase()
+		downloads
 	}
-	const order = DETAIL_ORDER.indexOf(detail) * 10 + Number(outline) * 5 + COLOR_ORDER.indexOf(color)
+	const order =
+		DETAIL_ORDER.indexOf(detail) * 100 +
+		['', 'inverse', 'outline'].indexOf(variant) * 10 +
+		COLOR_ORDER.indexOf(color) * 2 +
+		Number(on_light)
 
 	return { group, order, logo }
 }
+
+export const SHOW_ALL = 'all'
 
 export const FILTERS = [
 	{
@@ -111,9 +166,18 @@ export const FILTERS = [
 		key: 'color',
 		title: 'Color',
 		options: [
-			{ value: 'brand', label: 'Brand' },
+			{ value: 'gradient', label: 'Gradient' },
+			{ value: 'teal', label: 'Teal' },
 			{ value: 'white', label: 'White' },
 			{ value: 'black', label: 'Black' }
+		]
+	},
+	{
+		key: 'background',
+		title: 'Background',
+		options: [
+			{ value: 'light', label: 'Light' },
+			{ value: 'dark', label: 'Dark' }
 		]
 	},
 	{
@@ -126,14 +190,30 @@ export const FILTERS = [
 	}
 ] as const
 
+export function matches_filters(logo: Logo, selected: Record<(typeof FILTERS)[number]['key'], string>) {
+	return FILTERS.every(({ key }) => {
+		return selected[key] === SHOW_ALL || logo[key] === 'any' || logo[key] === selected[key]
+	})
+}
+
 export function get_logo_groups() {
-	const files = import.meta.glob<string>('/src/lib/img/brand/*.svg', {
+	const files = import.meta.glob<string>('/src/lib/img/brand/*.{svg,png}', {
 		// Inlined files would not be downloadable from a stable URL
 		query: '?url&no-inline',
 		import: 'default',
 		eager: true
 	})
-	const parsed = Object.entries(files).map(([path, url]) => parse_logo(path, url))
+	const parsed = Object.entries(files)
+		.filter(([path]) => path.endsWith('.svg'))
+		.map(([path, url]) => {
+			const name = path.slice(path.lastIndexOf('/') + 1, -'.svg'.length)
+			const downloads = [{ url, filename: `project-wallace-${name}.svg`, format: 'SVG' }]
+			const png_url = files[path.replace(/\.svg$/, '.png')]
+			if (png_url) {
+				downloads.push({ url: png_url, filename: `project-wallace-${name}.png`, format: 'PNG' })
+			}
+			return parse_logo(name, url, downloads)
+		})
 
 	return GROUPS.map((group) => ({
 		...group,
