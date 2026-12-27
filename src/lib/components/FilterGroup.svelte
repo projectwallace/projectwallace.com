@@ -1,14 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte'
+	import type { HTMLFieldsetAttributes } from 'svelte/elements'
 
 	interface Props {
 		children?: Snippet
+		onchange?: HTMLFieldsetAttributes['onchange']
 	}
 
-	let { children }: Props = $props()
+	let { children, onchange }: Props = $props()
 </script>
 
-<fieldset>
+<fieldset {onchange}>
 	{@render children?.()}
 </fieldset>
 
