@@ -2,6 +2,31 @@ import { readdirSync } from 'node:fs'
 import { test, expect } from '#tests/fixtures.ts'
 
 const files = readdirSync('src/lib/img/brand').filter((file) => /\.(svg|png)$/.test(file))
+const logos = files.filter((file) => file.endsWith('.svg')).map((file) => file.replace('.svg', ''))
+
+function is_round(name: string) {
+	return name.startsWith('round')
+}
+
+function is_white(name: string) {
+	return name.endsWith('-white') || name.endsWith('-dark')
+}
+
+function is_black(name: string) {
+	return name.endsWith('-black') || (is_round(name) && name.endsWith('-light'))
+}
+
+function is_teal(name: string) {
+	return /-(teal|color)/.test(name) || /^(logo|vertical|mark)(-inverse)?(-on-light)?$/.test(name)
+}
+
+function is_for_light(name: string) {
+	return name.endsWith('-black') || name.endsWith('-on-light')
+}
+
+function is_outline(name: string) {
+	return !is_round(name) && /-outline|-slashes.*-inverse/.test(name)
+}
 
 test('does SEO well', async ({ page }) => {
 	await page.goto('/docs/brand', { waitUntil: 'domcontentloaded' })
@@ -49,6 +74,16 @@ test('offers a working download for every logo file', async ({ page, request }) 
 	)
 })
 
+test('shows every logo as SVG', async ({ page }) => {
+	await page.goto('/docs/brand', { waitUntil: 'domcontentloaded' })
+
+	const images = page.locator('main .logos img')
+	await expect(images).toHaveCount(logos.length)
+	const urls = await images.evaluateAll((elements) => elements.map((element) => element.getAttribute('src') ?? ''))
+	expect.soft(urls.filter((url) => !/\.svg(\?|$)/.test(url))).toEqual([])
+	expect.soft(new Set(urls).size).toBe(logos.length)
+})
+
 test.describe('filters', () => {
 	test.beforeEach(async ({ page }) => {
 		// Wait for hydration, otherwise the first click can get lost
@@ -56,29 +91,36 @@ test.describe('filters', () => {
 	})
 
 	const cases = [
-		{ group: 'Medium', option: 'Print', matches: (file: string) => file.includes('-print') },
-		{ group: 'Medium', option: 'Web', matches: (file: string) => !file.includes('-print') },
-		{ group: 'Size', option: 'Small', matches: (file: string) => file.includes('-8cm') || !file.includes('-slashes') },
-		{ group: 'Size', option: 'Large', matches: (file: string) => !file.includes('-8cm') && file.includes('-slashes') },
-		{ group: 'Color', option: 'Brand', matches: (file: string) => !/-(black|white)/.test(file) },
-		{ group: 'Color', option: 'White', matches: (file: string) => file.includes('-white') },
-		{ group: 'Color', option: 'Black', matches: (file: string) => file.includes('-black') },
-		{ group: 'Outline', option: 'Yes', matches: (file: string) => /-(inverse|outline)/.test(file) },
-		{ group: 'Outline', option: 'No', matches: (file: string) => !/-(inverse|outline)/.test(file) }
+		{ group: 'Medium', option: 'Print', matches: (name: string) => name.includes('-print') },
+		{ group: 'Medium', option: 'Web', matches: (name: string) => !name.includes('-print') },
+		{ group: 'Size', option: 'Small', matches: (name: string) => name.includes('-8cm') || !name.includes('-slashes') },
+		{ group: 'Size', option: 'Large', matches: (name: string) => !name.includes('-8cm') && name.includes('-slashes') },
+		{
+			group: 'Color',
+			option: 'Gradient',
+			matches: (name: string) => !is_white(name) && !is_black(name) && !is_teal(name)
+		},
+		{ group: 'Color', option: 'Teal', matches: is_teal },
+		{ group: 'Color', option: 'White', matches: is_white },
+		{ group: 'Color', option: 'Black', matches: is_black },
+		{ group: 'Background', option: 'Light', matches: (name: string) => is_round(name) || is_for_light(name) },
+		{ group: 'Background', option: 'Dark', matches: (name: string) => is_round(name) || !is_for_light(name) },
+		{ group: 'Outline', option: 'Yes', matches: is_outline },
+		{ group: 'Outline', option: 'No', matches: (name: string) => !is_outline(name) }
 	]
 
 	for (const { group, option, matches } of cases) {
 		test(`${group}: ${option}`, async ({ page }) => {
-			const expected = files.filter((file) => matches(file)).length
+			const expected = logos.filter((name) => matches(name)).length
 			const radios = page.getByRole('group', { name: group, exact: true })
 			const links = page.getByRole('link', { name: /^Download SVG/ })
 
 			await radios.getByRole('radio', { name: option, exact: true }).check()
 			await expect.soft(links).toHaveCount(expected)
-			await expect.soft(page.getByRole('status')).toHaveText(`Showing ${expected} of ${files.length} logos`)
+			await expect.soft(page.getByRole('status')).toHaveText(`Showing ${expected} of ${logos.length} logos`)
 
 			await radios.getByRole('radio', { name: 'All', exact: true }).check()
-			await expect.soft(links).toHaveCount(files.length)
+			await expect.soft(links).toHaveCount(logos.length)
 		})
 	}
 
@@ -100,8 +142,12 @@ test.describe('filters', () => {
 		}
 
 		const links = page.getByRole('link', { name: /^Download SVG/ })
-		await expect.soft(links).toHaveCount(1)
-		await expect.soft(links).toHaveAttribute('download', 'project-wallace-mark-slashes-print-inverse-8cm-white.svg')
+		const filenames = await links.evaluateAll((elements) => elements.map((element) => element.getAttribute('download')))
+		expect
+			.soft(filenames)
+			.toEqual(
+				['logo', 'vertical', 'mark'].map((group) => `project-wallace-${group}-slashes-print-inverse-8cm-white.svg`)
+			)
 		await expect
 			.soft(page.getByRole('region', { name: 'W only' }))
 			.toContainText('No logos in this layout match your filters.')

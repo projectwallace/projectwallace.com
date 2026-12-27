@@ -15,3 +15,15 @@ test('should have an accessible name', async () => {
 test('should link to the homepage', async () => {
 	await expect.soft(logo).toHaveAttribute('href', '/')
 })
+
+test('should show the mark and the wordmark on large screens', async ({ page }) => {
+	await page.setViewportSize({ width: 1024, height: 768 })
+	const box = await logo.locator('.image').boundingBox()
+	expect.soft(box!.width / box!.height).toBeCloseTo(403 / 128, 1)
+})
+
+test('should show only the square mark on small screens', async ({ page }) => {
+	await page.setViewportSize({ width: 400, height: 768 })
+	const box = await logo.locator('.image').boundingBox()
+	expect.soft(box!.width / box!.height).toBeCloseTo(1, 1)
+})

@@ -6,21 +6,23 @@
 	import FilterGroup from '#lib/components/FilterGroup.svelte'
 	import FilterOption from '#lib/components/FilterOption.svelte'
 	import Empty from '#lib/components/Empty.svelte'
-	import { FILTERS, get_logo_groups } from './logos.ts'
+	import { FILTERS, SHOW_ALL, get_logo_groups, matches_filters } from './logos.ts'
 
-	const SHOW_ALL = 'all'
 	const logo_groups = get_logo_groups()
 	const total = logo_groups.reduce((sum, group) => sum + group.logos.length, 0)
 
-	let selected = $state({ medium: SHOW_ALL, size: SHOW_ALL, color: SHOW_ALL, outline: SHOW_ALL })
+	const SHOWCASE = ['logo-slashes', 'vertical-slashes', 'mark-slashes-on-light', 'round-slashes-gradient']
+	const showcase = logo_groups.flatMap((group) =>
+		group.logos.filter((logo) => SHOWCASE.includes(logo.name)).map((logo) => ({ ...logo, group: group.id }))
+	)
+
+	let selected = $state({ medium: SHOW_ALL, size: SHOW_ALL, color: SHOW_ALL, background: SHOW_ALL, outline: SHOW_ALL })
 
 	// Groups without matches stay on the page so that links to them keep working
 	let filtered_groups = $derived(
 		logo_groups.map((group) => ({
 			...group,
-			logos: group.logos.filter((logo) =>
-				FILTERS.every(({ key }) => selected[key] === SHOW_ALL || selected[key] === logo[key])
-			)
+			logos: group.logos.filter((logo) => matches_filters(logo, selected))
 		}))
 	)
 	let visible = $derived(filtered_groups.reduce((sum, group) => sum + group.logos.length, 0))
@@ -28,15 +30,26 @@
 
 <Seo
 	title="Brand assets - Docs"
-	description="Download the Project Wallace logo: horizontal, vertical and mark-only, in versions for web and print."
+	description="Download the Project Wallace logo: horizontal, vertical, mark-only and round, as SVG and PNG, for web and print."
 />
 
 <article>
 	<MarkdownContent>
 		<Heading element={'h1'}>Brand assets</Heading>
 
-		<p>Writing or talking about Project Wallace? Here is our logo in every layout and color.</p>
+		<p>Writing or talking about Project Wallace? Here is our logo in every layout and color, as SVG and PNG.</p>
+	</MarkdownContent>
 
+	<!-- Decorative: the same logos are listed with a description below -->
+	<div class="showcase">
+		{#each showcase as logo (logo.name)}
+			<div class={['preview', logo.surface, { round: logo.group === 'round' }]}>
+				<img src={logo.url} alt="" />
+			</div>
+		{/each}
+	</div>
+
+	<MarkdownContent>
 		<ul>
 			<li><strong>Web, large</strong> has a striped W, for headers, hero images and slides.</li>
 			<li><strong>Web, small</strong> has a solid W that stays readable in navigation bars, footers and icons.</li>
@@ -62,8 +75,13 @@
 			<li>
 				The logo consists of two <code>/</code> (forward slash) characters, emphasizing our relationship with code
 			</li>
+			<li>There is a small gap between the forward and backward slashes, on all print and screen sizes.</li>
 			<li>
 				On larger dimensions we give the <code>\</code> (backslash characters) less emphasis by giving them a sort of line-gradient
+			</li>
+			<li>
+				The line gradients are absent on small web images, they are fine lines for large print, thicker lines for small
+				print and even thicker for small-ish web images.
 			</li>
 			<li>We put our brand name beside or underneath the logo mark, if space allows</li>
 		</ul>
@@ -94,17 +112,21 @@
 
 			{#if group.logos.length > 0}
 				<ul class="logos" role="list">
-					{#each group.logos as logo (logo.filename)}
+					{#each group.logos as logo (logo.name)}
 						<li>
-							<div class={['preview', logo.surface, { small: logo.detail === 'small' }]}>
+							<div class={['preview', logo.surface, { small: logo.detail === 'small', round: group.id === 'round' }]}>
 								<img src={logo.url} alt="{group.title}: {logo.title}" loading="lazy" />
 							</div>
 							<div class="details">
 								<Heading element="h3">{logo.title}</Heading>
-								<Button element="a" variant="secondary" size="sm" href={logo.url} download={logo.filename}>
-									<!-- One wrapper, so the hidden text does not add a flex gap to the button -->
-									<span>Download {logo.format}<span class="sr-only">: {group.title}, {logo.title}</span></span>
-								</Button>
+								<div class="downloads">
+									{#each logo.downloads as { url, filename, format } (format)}
+										<Button element="a" variant="secondary" size="sm" href={url} download={filename}>
+											<!-- One wrapper, so the hidden text does not add a flex gap to the button -->
+											<span>Download {format}<span class="sr-only">: {group.title}, {logo.title}</span></span>
+										</Button>
+									{/each}
+								</div>
 							</div>
 						</li>
 					{/each}
@@ -121,6 +143,16 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-12);
+	}
+
+	.showcase {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+
+		@media (min-width: 80rem) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 
 	.filters {
@@ -183,6 +215,18 @@
 		&.small img {
 			block-size: 3rem;
 		}
+
+		/* The files are square, show them the way avatars are usually cropped */
+		&.round img {
+			inline-size: min(100%, 7rem);
+			block-size: auto;
+			aspect-ratio: 1;
+			border-radius: 50%;
+		}
+
+		&.round.small img {
+			inline-size: 3rem;
+		}
 	}
 
 	.details {
@@ -191,5 +235,11 @@
 		justify-items: start;
 		gap: var(--space-3);
 		padding: var(--space-4);
+	}
+
+	.downloads {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 </style>
