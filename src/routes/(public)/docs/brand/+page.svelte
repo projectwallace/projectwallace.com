@@ -11,6 +11,11 @@
 	const logo_groups = get_logo_groups()
 	const total = logo_groups.reduce((sum, group) => sum + group.logos.length, 0)
 
+	const SHOWCASE = ['logo-slashes', 'vertical-slashes', 'mark-slashes-on-light', 'round-slashes-gradient']
+	const showcase = logo_groups.flatMap((group) =>
+		group.logos.filter((logo) => SHOWCASE.includes(logo.name)).map((logo) => ({ ...logo, group: group.id }))
+	)
+
 	let selected = $state({ medium: SHOW_ALL, size: SHOW_ALL, color: SHOW_ALL, background: SHOW_ALL, outline: SHOW_ALL })
 
 	// Groups without matches stay on the page so that links to them keep working
@@ -33,7 +38,18 @@
 		<Heading element={'h1'}>Brand assets</Heading>
 
 		<p>Writing or talking about Project Wallace? Here is our logo in every layout and color, as SVG and PNG.</p>
+	</MarkdownContent>
 
+	<!-- Decorative: the same logos are listed with a description below -->
+	<div class="showcase">
+		{#each showcase as logo (logo.name)}
+			<div class={['preview', logo.surface, { round: logo.group === 'round' }]}>
+				<img src={logo.url} alt="" />
+			</div>
+		{/each}
+	</div>
+
+	<MarkdownContent>
 		<ul>
 			<li><strong>Web, large</strong> has a striped W, for headers, hero images and slides.</li>
 			<li><strong>Web, small</strong> has a solid W that stays readable in navigation bars, footers and icons.</li>
@@ -129,6 +145,16 @@
 		gap: var(--space-12);
 	}
 
+	.showcase {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--space-4);
+
+		@media (min-width: 80rem) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
 	.filters {
 		display: flex;
 		flex-wrap: wrap;
@@ -192,9 +218,14 @@
 
 		/* The files are square, show them the way avatars are usually cropped */
 		&.round img {
-			inline-size: auto;
+			inline-size: min(100%, 7rem);
+			block-size: auto;
 			aspect-ratio: 1;
 			border-radius: 50%;
+		}
+
+		&.round.small img {
+			inline-size: 3rem;
 		}
 	}
 

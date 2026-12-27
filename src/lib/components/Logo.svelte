@@ -1,29 +1,22 @@
 <script lang="ts">
-	import mark from '#lib/img/logo-mark.svg?raw'
+	import logo from '#lib/img/brand/logo-gradient-on-light.svg?raw'
 </script>
 
 <a class="logo" href="/" aria-label="Project Wallace">
-	<span class="mark" aria-hidden="true">{@html mark}</span>
-	<!-- Hidden on small screens, but the naked theme always shows it because it hides the aria-hidden mark -->
+	<span class="image" aria-hidden="true">{@html logo}</span>
+	<!-- Only visible in the naked theme, because that hides the aria-hidden image and reverts all our styles -->
 	<span class="text">Project Wallace</span>
 </a>
 
 <style>
 	.logo {
-		--mark-size: 1.1rem;
-		--text-size: 1.33rem;
-		display: flex;
 		flex-shrink: 0;
-		gap: var(--space-2);
-		align-items: center;
 		align-self: center;
 		padding-block: var(--space-2);
 		padding-inline: var(--space-1);
 		color: var(--fg-200);
 
 		@media (min-width: 44rem) {
-			/* Two lines of capitals are 1.43 × the font size tall; the mark is 80% of that */
-			--mark-size: calc(var(--text-size) * 1.43 * 0.8);
 			padding-block: var(--space-1);
 			padding-inline: var(--space-4);
 		}
@@ -33,30 +26,37 @@
 		}
 	}
 
-	.mark {
-		block-size: var(--mark-size);
+	.image {
+		display: block;
+		block-size: 1.5rem;
+		/* The mark is the square at the start of the logo, so this crops off the wordmark */
+		aspect-ratio: 1;
+		overflow: hidden;
+
+		@media (min-width: 44rem) {
+			block-size: 2rem;
+			aspect-ratio: auto;
+		}
 
 		& :global(svg) {
 			display: block;
 			block-size: 100%;
 			inline-size: auto;
+			max-inline-size: none;
+		}
+
+		/* The W has the same color as the dark nav background, so it looks cut out in dark mode */
+		& :global(path:nth-of-type(2)) {
+			fill: var(--gray-850);
+		}
+
+		/* The wordmark */
+		& :global(path:nth-of-type(3)) {
+			fill: currentColor;
 		}
 	}
 
 	.text {
 		display: none;
-		/* Puts each word on its own line */
-		inline-size: min-content;
-		font-family: var(--font-display);
-		font-size: var(--text-size);
-		font-weight: var(--font-medium);
-		line-height: 0.8;
-		text-transform: uppercase;
-		text-box-trim: trim-both;
-		text-box-edge: cap alphabetic;
-
-		@media (min-width: 44rem) {
-			display: block;
-		}
 	}
 </style>
