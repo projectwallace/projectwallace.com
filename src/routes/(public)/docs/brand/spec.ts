@@ -152,4 +152,50 @@ test.describe('filters', () => {
 			.soft(page.getByRole('region', { name: 'W only' }))
 			.toContainText('No logos in this layout match your filters.')
 	})
+
+	test('syncs filters to the URL', async ({ page }) => {
+		await page.goto('/docs/brand?ref=test#round', { waitUntil: 'networkidle' })
+		const color = page.getByRole('group', { name: 'Color', exact: true })
+		const medium = page.getByRole('group', { name: 'Medium', exact: true })
+
+		const teal = color.getByRole('radio', { name: 'Teal', exact: true })
+		await teal.check()
+		await expect(page).toHaveURL('/docs/brand?ref=test&color=teal#round')
+		await expect.soft(teal).toBeFocused()
+		await expect.soft(teal).toBeInViewport()
+
+		await medium.getByRole('radio', { name: 'Print', exact: true }).check()
+		await expect(page).toHaveURL('/docs/brand?ref=test&color=teal&medium=print#round')
+
+		await color.getByRole('radio', { name: 'All', exact: true }).check()
+		await expect(page).toHaveURL('/docs/brand?ref=test&medium=print#round')
+	})
+
+	test('applies filters from a shared URL', async ({ page }) => {
+		await page.goto('/docs/brand?color=teal&medium=print#round', { waitUntil: 'networkidle' })
+
+		const expected = logos.filter((name) => is_teal(name) && name.includes('-print')).length
+		await expect.soft(page.getByRole('link', { name: /^Download SVG/ })).toHaveCount(expected)
+		await expect.soft(page.getByRole('status')).toHaveText(`Showing ${expected} of ${logos.length} logos`)
+		for (const [group, option] of [
+			['Color', 'Teal'],
+			['Medium', 'Print'],
+			['Size', 'All']
+		] as const) {
+			await expect
+				.soft(page.getByRole('group', { name: group, exact: true }).getByRole('radio', { name: option, exact: true }))
+				.toBeChecked()
+		}
+		await expect.soft(page.getByRole('heading', { name: 'Round', exact: true, level: 2 })).toBeInViewport()
+
+		// The menu links to the page without filters
+		await page.getByRole('link', { name: 'Brand assets', exact: true }).click()
+		await expect(page).toHaveURL('/docs/brand')
+		await expect.soft(page.getByRole('link', { name: /^Download SVG/ })).toHaveCount(logos.length)
+	})
+
+	test('ignores unknown filter values in the URL', async ({ page }) => {
+		await page.goto('/docs/brand?color=purple', { waitUntil: 'networkidle' })
+		await expect.soft(page.getByRole('link', { name: /^Download SVG/ })).toHaveCount(logos.length)
+	})
 })

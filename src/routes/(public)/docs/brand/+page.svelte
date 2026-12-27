@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { afterNavigate, goto } from '$app/navigation'
+	import { page } from '$app/state'
 	import Seo from '#lib/components/Seo.svelte'
 	import MarkdownContent from '#lib/components/MarkdownContent.svelte'
 	import Heading from '#lib/components/Heading.svelte'
@@ -6,7 +8,7 @@
 	import FilterGroup from '#lib/components/FilterGroup.svelte'
 	import FilterOption from '#lib/components/FilterOption.svelte'
 	import Empty from '#lib/components/Empty.svelte'
-	import { FILTERS, SHOW_ALL, get_logo_groups, matches_filters } from './logos.ts'
+	import { FILTERS, SHOW_ALL, get_logo_groups, matches_filters, parse_filters, with_filters } from './logos.ts'
 
 	const logo_groups = get_logo_groups()
 	const total = logo_groups.reduce((sum, group) => sum + group.logos.length, 0)
@@ -16,7 +18,16 @@
 		group.logos.filter((logo) => SHOWCASE.includes(logo.name)).map((logo) => ({ ...logo, group: group.id }))
 	)
 
-	let selected = $state({ medium: SHOW_ALL, size: SHOW_ALL, color: SHOW_ALL, background: SHOW_ALL, outline: SHOW_ALL })
+	let selected = $state(parse_filters(new URLSearchParams()))
+
+	// The page is prerendered without query params, so they can only be read in the browser
+	afterNavigate(() => {
+		selected = parse_filters(page.url.searchParams)
+	})
+
+	function update_url() {
+		goto(with_filters(page.url.href, selected), { replace: true, reset: false })
+	}
 
 	// Groups without matches stay on the page so that links to them keep working
 	let filtered_groups = $derived(
@@ -91,7 +102,7 @@
 		<Heading element="h2" id="filter-title">Filter logos</Heading>
 		<div class="filters">
 			{#each FILTERS as filter (filter.key)}
-				<FilterGroup>
+				<FilterGroup onchange={update_url}>
 					<legend>{filter.title}</legend>
 					<FilterOption name="logo-{filter.key}" value={SHOW_ALL} bind:group={selected[filter.key]}>All</FilterOption>
 					{#each filter.options as option (option.value)}

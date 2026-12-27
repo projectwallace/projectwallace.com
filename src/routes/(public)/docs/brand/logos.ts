@@ -190,7 +190,41 @@ export const FILTERS = [
 	}
 ] as const
 
-export function matches_filters(logo: Logo, selected: Record<(typeof FILTERS)[number]['key'], string>) {
+export type FilterKey = (typeof FILTERS)[number]['key']
+export type Selected = Record<FilterKey, string>
+
+/** Read the selected filters from the URL, ignoring values that do not exist */
+export function parse_filters(params: Pick<URLSearchParams, 'get'>): Selected {
+	const selected: Selected = {
+		medium: SHOW_ALL,
+		size: SHOW_ALL,
+		color: SHOW_ALL,
+		background: SHOW_ALL,
+		outline: SHOW_ALL
+	}
+	for (const { key, options } of FILTERS) {
+		const value = params.get(key)
+		if (value !== null && options.some((option) => option.value === value)) {
+			selected[key] = value
+		}
+	}
+	return selected
+}
+
+/** Only active filters end up in the URL, all other params and the hash are left alone */
+export function with_filters(url: string, selected: Selected) {
+	const result = new URL(url)
+	for (const { key } of FILTERS) {
+		if (selected[key] === SHOW_ALL) {
+			result.searchParams.delete(key)
+		} else {
+			result.searchParams.set(key, selected[key])
+		}
+	}
+	return result
+}
+
+export function matches_filters(logo: Logo, selected: Selected) {
 	return FILTERS.every(({ key }) => {
 		return selected[key] === SHOW_ALL || logo[key] === 'any' || logo[key] === selected[key]
 	})
