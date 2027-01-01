@@ -58,7 +58,7 @@
 	},
 	"devDependencies": {
 		"@mdsvex/plugin-anchors": "^0.1.1",
-		"@playwright/test": "^1.66.0",
+		"@playwright/test": "^1.66.1",
 		"@projectwallace/preset-oxlint": "^0.0.13",
 		"@sveltejs/adapter-netlify": "^7.1.1",
 		"@sveltejs/enhanced-img": "^1.0.1",
