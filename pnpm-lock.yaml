@@ -62,7 +62,7 @@ importers:
         version: 3.2.4
       '@projectwallace/stylelint-plugin':
         specifier: 'catalog:'
-        version: 1.1.1(stylelint@18.1.0)
+        version: 1.1.1(stylelint@18.3.0)
       diff:
         specifier: ^9.0.0
         version: 9.0.0
@@ -91,11 +91,11 @@ importers:
         specifier: ^0.38.0
         version: 0.38.0(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.0)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)))(svelte@5.61.0)(typescript@6.0.3)(vite@8.3.7(@types/node@26.6.12)(esbuild@0.28.1)))(svelte@5.61.0)
       stylelint:
-        specifier: ~18.1.0
-        version: 18.1.0
+        specifier: ~18.3.0
+        version: 18.3.0
       stylelint-config-standard:
         specifier: ~41.1.0
-        version: 41.1.0(stylelint@18.1.0)
+        version: 41.1.0(stylelint@18.3.0)
       svelte:
         specifier: ^5.61.0
         version: 5.61.0
@@ -1334,8 +1334,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  argparse@3.0.4:
-    resolution: {integrity: sha512-fwWK3Zq22l4XJJjx5mcBHGikIk+hJqO+32dPm0Jur7+rtG5x1scOjSfdT9ZKeWHPpsya/l0HHK4tDImBkTrtvA==}
+  argparse@3.0.5:
+    resolution: {integrity: sha512-U1dXhyJkpza1NJXMyVfCTWtELao3TFxb8BW060AdsHFNCOtfRxPCCB9vQTthvAJJv7WdSX1wFBc6r4/y/zeiyw==}
 
   aria-query@5.3.1:
     resolution: {integrity: sha512-Z/ZeOgVl7bcSYZ/u/rh0fOpvEpq//LZmdbkXyc7syVzjPAhfOa9ebsdTSjEBDU4vs5nC98Kfduj1uFo0qyET3g==}
@@ -1514,8 +1514,8 @@ packages:
   htmlparser2@9.1.0:
     resolution: {integrity: sha512-5zfg6mHUoaer/97TxnGpxmbR7zJtPwIYFMZ/H5ucTlPZhKvtum05yiPK3Mgai3a0DyVxv7qYqoweaEd2nrYQzQ==}
 
-  ignore@7.0.17:
-    resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
+  ignore@7.0.18:
+    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
     engines: {node: '>= 4'}
 
   imagetools-core@12.0.0:
@@ -1534,8 +1534,8 @@ packages:
   js-tokens@9.0.1:
     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
 
-  js-yaml@5.6.0:
-    resolution: {integrity: sha512-fF1WnlbTX3gxmLf3gjj8qXnXFVMA1E7UcYQeUhI+FwyvAVE5kxaGqJWBIqBVyyxItIGfo3wU3xRzBJxR6iSG1g==}
+  js-yaml@5.6.1:
+    resolution: {integrity: sha512-4JvNA7WykflevZVCbqF7eXF6rlAf6MJnjaHtglP4ZL5IILblKtqDvlrQPoGZ9UayRXn+C8SRMCMj7YV7YJlPrw==}
     hasBin: true
 
   lightningcss-android-arm64@1.32.0:
@@ -1842,8 +1842,8 @@ packages:
     peerDependencies:
       stylelint: ^18.0.0
 
-  stylelint@18.1.0:
-    resolution: {integrity: sha512-QbF/IY7KY6lZRhYU/vmPU1KYxc71wgkXdgeptqzTh3lbnZps6WHaskfPjpL6Fh4JaCzwkKKitVcMrpfQTSwwPA==}
+  stylelint@18.3.0:
+    resolution: {integrity: sha512-fcsBqord5OCCGr++dbfhKoa2UIwSnxJOqzRAb6IREBJJRKs3h7kS5JzhgnYOJxh0wXvS2wh1LXIdumdSPsktbw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -2520,12 +2520,12 @@ snapshots:
     dependencies:
       oxlint: 1.97.0(oxlint-tsgolint@7.0.2009)
 
-  '@projectwallace/stylelint-plugin@1.1.1(stylelint@18.1.0)':
+  '@projectwallace/stylelint-plugin@1.1.1(stylelint@18.3.0)':
     dependencies:
       '@projectwallace/css-analyzer': 10.2.0
       '@projectwallace/css-layer-tree': 2.2.0
       '@projectwallace/css-parser': 0.20.1
-      stylelint: 18.1.0
+      stylelint: 18.3.0
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
@@ -2852,7 +2852,7 @@ snapshots:
 
   acorn@8.19.2: {}
 
-  argparse@3.0.4: {}
+  argparse@3.0.5: {}
 
   aria-query@5.3.1: {}
 
@@ -2877,7 +2877,7 @@ snapshots:
   cosmiconfig@10.0.1:
     dependencies:
       env-paths: 2.2.1
-      js-yaml: 5.6.0
+      js-yaml: 5.6.1
 
   css-select@7.0.0:
     dependencies:
@@ -3025,7 +3025,7 @@ snapshots:
       domutils: 3.2.2
       entities: 4.5.0
 
-  ignore@7.0.17: {}
+  ignore@7.0.18: {}
 
   imagetools-core@12.0.0: {}
 
@@ -3039,9 +3039,9 @@ snapshots:
 
   js-tokens@9.0.1: {}
 
-  js-yaml@5.6.0:
+  js-yaml@5.6.1:
     dependencies:
-      argparse: 3.0.4
+      argparse: 3.0.5
 
   lightningcss-android-arm64@1.32.0:
     optional: true
@@ -3381,16 +3381,16 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  stylelint-config-recommended@19.1.0(stylelint@18.1.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.1.0
+      stylelint: 18.3.0
 
-  stylelint-config-standard@41.1.0(stylelint@18.1.0):
+  stylelint-config-standard@41.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.1.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.1.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
 
-  stylelint@18.1.0:
+  stylelint@18.3.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -3402,7 +3402,7 @@ snapshots:
       colord: 2.14.1
       cosmiconfig: 10.0.1
       css-tree: 3.2.1
-      ignore: 7.0.17
+      ignore: 7.0.18
       import-meta-resolve: 4.2.0
       picomatch: 4.0.7
       postcss: 8.5.35
