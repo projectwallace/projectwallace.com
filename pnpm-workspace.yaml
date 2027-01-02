@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
   sharp: true
 
-blockExoticSubdeps: true
+blockExoticSubdeps: false
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - '@projectwallace/*'
@@ -15,7 +15,7 @@ trustPolicy: no-downgrade
 
 catalog:
   '@projectwallace/css-analyzer': ^10.2.0
-  '@projectwallace/css-parser': ^0.20.1
+  '@projectwallace/css-parser': https://pkg.pr.new/@projectwallace/css-parser@404e8d2
   '@projectwallace/format-css': ^3.2.4
   '@projectwallace/stylelint-plugin': ^1.1.1
   '@projectwallace/color-sorter': ^9.0.0
