@@ -34,3 +34,5 @@ overrides:
   lightningcss: 1.32.0
   # svelte-check still declares ^4.0.1, but 4.0.3 lost provenance; v5 has it restored
   chokidar: 5.0.0
+  # domutils < 4.0.3 has high severity advisories; remove once htmlparser2 in linkedom and postcss-html catches up
+  domutils: ^4.0.3
